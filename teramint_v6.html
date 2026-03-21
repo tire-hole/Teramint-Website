@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Teramint | Make Your Software Ideas a Reality</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+  // Force correct viewport when inside Wix iframe
+  (function() {
+    // If inside an iframe, set width based on parent window or screen width
+    var w = window.innerWidth || screen.width;
+    var meta = document.querySelector('meta[name="viewport"]');
+    if (meta) {
+      meta.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+    }
+  })();
+</script>
+  function notifyWixHeight() {
+    var h = document.documentElement.scrollHeight || document.body.scrollHeight;
+    window.parent.postMessage({ type: 'iwh', height: h }, '*');
+  }
+  window.addEventListener('load', notifyWixHeight);
+  window.addEventListener('resize', notifyWixHeight);
+  // Re-notify when page switches (content height changes)
+  var _origShow = window.showPage;
+  window.addEventListener('DOMContentLoaded', function() {
+    if (typeof showPage === 'function') {
+      var orig = showPage;
+      window.showPage = function(id) {
+        orig(id);
+        setTimeout(notifyWixHeight, 100);
+      };
+    }
+  });
+</script>
+<style>
+  html, body { height: auto !important; overflow-x: hidden; }
+</style>
+<style>
+  :root {
+    --bg:#141a1b; --bg2:#1c2426; --white:#1c2426; --dark:#edf2f0;
+    --accent:#27a98a; --accent2:#35c9a5; --accent-light:rgba(39,169,138,0.12);
+    --muted:#7a9e94; --border:rgba(39,169,138,0.14);
+    --fh:'Sora',sans-serif; --fb:'Inter',sans-serif;
+    --surface:#1e2729; --surface2:#243032;
+    --text-primary:#edf2f0; --text-secondary:#a8bfb8; --text-muted:#6e8e86;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--fb);background:#141a1b;color:#edf2f0;overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased;}
+
+  /* PAGE SWITCHING */
+  .page{display:none;padding-top:0;}
+  .page.active{display:block;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    background:rgba(14,20,21,0.55);
+    border-bottom:1px solid rgba(39,169,138,0.1);
+    backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 40px;height:80px;
+    box-shadow:0 4px 24px rgba(0,0,0,0.3);
+    transition:background .3s;
+  }
+  nav.scrolled{
+    background:rgba(14,20,21,0.82);
+    box-shadow:0 4px 32px rgba(0,0,0,0.5);
+  }
+  .nav-logo{display:flex;align-items:center;cursor:pointer;text-decoration:none;}
+  .nav-logo img{height:72px;width:auto;display:block;}
+  .nav-right{display:flex;align-items:center;gap:6px;}
+  .nav-links{display:flex;list-style:none;align-items:center;gap:6px;}
+  .nav-links button{
+    font-family:var(--fb);font-size:13px;font-weight:500;color:rgba(237,242,240,0.65);
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    cursor:pointer;
+    padding:8px 18px;border-radius:100px;letter-spacing:0.01em;
+    transition:all .22s cubic-bezier(.22,1,.36,1);
+    backdrop-filter:blur(8px);white-space:nowrap;
+  }
+  .nav-links button:hover{
+    color:#edf2f0;
+    background:rgba(39,169,138,0.18);
+    border-color:rgba(39,169,138,0.35);
+    transform:translateY(-2px);
+    box-shadow:0 6px 16px rgba(0,0,0,0.25);
+  }
+  .nav-links button.active{
+    color:#35c9a5;
+    background:rgba(39,169,138,0.2);
+    border-color:rgba(39,169,138,0.45);
+    box-shadow:0 2px 10px rgba(39,169,138,0.2);
+  }
+  .nav-divider{width:1px;height:18px;background:rgba(39,169,138,0.2);margin:0 12px;}
+  .nav-talk{
+    font-family:var(--fb);font-size:13.5px;font-weight:600;letter-spacing:0.02em;
+    color:#141a1b;background:#27a98a;
+    padding:10px 22px;border-radius:8px;border:none;cursor:pointer;
+    white-space:nowrap;transition:all .2s;box-shadow:0 2px 12px rgba(39,169,138,0.3);
+  }
+  .nav-talk:hover{background:#35c9a5;box-shadow:0 4px 20px rgba(53,201,165,0.4);transform:translateY(-1px);}
+
+  /* SHARED */
+  .sec{padding:96px 56px;contain:layout style;scroll-margin-top:90px;}
+  .sec.alt{background:#1c2426;}
+  .sec.white{background:#141a1b;}
+  .sec.dark{background:#0f1415;}
+  .eyebrow{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#27a98a;margin-bottom:14px;display:inline-flex;align-items:center;gap:8px;}
+  .eyebrow::before{content:"";display:block;width:20px;height:1.5px;background:currentColor;border-radius:2px;}
+  .sec.dark .eyebrow{color:#35c9a5;}
+  .sec-h{font-family:var(--fh);font-size:clamp(28px,3.2vw,42px);font-weight:700;letter-spacing:-.04em;line-height:1.12;margin-bottom:16px;color:#edf2f0;}
+  .sec.dark .sec-h{color:#edf2f0;}
+  .sec-p{font-size:15px;color:#8fb5ad;line-height:1.8;margin-bottom:32px;max-width:580px;font-weight:400;}
+  .sec.dark .sec-p{color:#a8c4bc;}
+  .g1{display:grid;grid-template-columns:1fr;gap:12px;}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .split{display:flex;gap:64px;align-items:flex-start;flex-wrap:wrap;}
+  .split-l,.split-r{flex:1;min-width:260px;}
+
+  /* BUTTONS */
+  .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:none;cursor:pointer;font-family:var(--fb);font-size:14px;font-weight:600;padding:13px 26px;border-radius:9px;letter-spacing:.01em;transition:all .22s cubic-bezier(.22,1,.36,1);}
+  .btn-primary{background:#27a98a;color:#141a1b;box-shadow:0 2px 12px rgba(39,169,138,0.3);}
+  .btn-primary:hover{background:#35c9a5;transform:translateY(-2px);box-shadow:0 6px 20px rgba(53,201,165,0.4);}
+  .btn-ghost{background:rgba(46,184,154,.1);color:#e8edec;border:1.5px solid rgba(46,184,154,.35);backdrop-filter:blur(4px);}
+  .btn-ghost:hover{background:rgba(46,184,154,.2);border-color:#3dd6b5;}
+  .btn-dark{background:#27a98a;color:#141a1b;box-shadow:0 2px 12px rgba(39,169,138,0.25);}
+  .btn-dark:hover{background:#35c9a5;transform:translateY(-2px);box-shadow:0 6px 20px rgba(53,201,165,0.35);}
+  .btn-blue{background:#27a98a;color:#141a1b;box-shadow:0 2px 12px rgba(39,169,138,0.25);}
+  .btn-blue:hover{background:#35c9a5;transform:translateY(-2px);}
+
+  /* CARDS */
+  .card{background:#1e2729;border:1px solid rgba(39,169,138,0.1);border-radius:14px;padding:26px;transition:box-shadow .2s,border-color .2s;}
+  .card:hover{box-shadow:0 8px 24px rgba(0,0,0,.3),0 0 0 1px rgba(39,169,138,0.2);border-color:rgba(39,169,138,0.25);}
+  .card.on-dark{background:rgba(46,184,154,0.07);border-color:rgba(46,184,154,0.2);}
+  .card.on-dark:hover{background:rgba(46,184,154,0.14);border-color:rgba(61,214,181,0.4);}
+  .c-icon{margin-bottom:16px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:rgba(39,169,138,0.1);border-radius:10px;border:1px solid rgba(39,169,138,0.15);flex-shrink:0;}
+  .c-icon svg{flex-shrink:0;}
+  .c-title{font-family:var(--fh);font-size:15px;font-weight:700;color:#edf2f0;margin-bottom:8px;letter-spacing:-.01em;}
+  .card.on-dark .c-title{color:#f0f5f4;}
+  .c-body{font-size:13.5px;color:#8fb5ad;line-height:1.7;}
+  .card.on-dark .c-body{color:#a8c4bc;}
+
+  /* PHOTO CARDS */
+  .pcard{background:#1e2729;border:1px solid rgba(39,169,138,0.1);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:box-shadow .25s,border-color .25s,transform .25s;}
+  .pcard:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.4),0 0 0 1px rgba(39,169,138,0.2);border-color:rgba(39,169,138,0.2);}
+  .i1{background:linear-gradient(135deg,#003d4d,#006d8a)}
+  .i2{background:linear-gradient(135deg,#004a5e,#00a8c6)}
+  .i3{background:linear-gradient(135deg,#0d1f2d,#1a3a4d)}
+  .i4{background:linear-gradient(135deg,#003d2e,#007a5e)}
+  .i5{background:linear-gradient(135deg,#1a0030,#4a0080)}
+  .pcard-body{padding:22px 24px 26px;}
+  .pcard-name{font-family:var(--fh);font-size:18px;font-weight:700;color:#edf2f0;margin-bottom:10px;letter-spacing:-.02em;}
+  .pcard-desc{font-size:14px;color:#8fb5ad;line-height:1.72;margin-bottom:16px;}
+  .pcard-link{font-size:13px;font-weight:600;color:#27a98a;letter-spacing:.01em;transition:color .2s;}
+  .pcard-link::after{content:' →';transition:transform .2s;display:inline-block;}
+  .pcard:hover .pcard-link{color:#35c9a5;}
+
+  /* CHECKLIST */
+  .chk{list-style:none;margin-top:12px;}
+  .chk li{display:flex;gap:12px;font-size:14px;color:#8fb5ad;line-height:1.65;padding:11px 0;border-bottom:1px solid rgba(39,169,138,0.08);}
+  .chk li:last-child{border-bottom:none;}
+  .chk li::before{content:'';width:18px;height:18px;min-width:18px;background:rgba(39,169,138,0.12);border:1.5px solid rgba(39,169,138,0.35);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:2px;background-image:url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4L3.5 6.5L9 1' stroke='%2327a98a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;}
+
+  /* BLOG CARDS */
+  .bcard{background:#1e2729;border:1px solid rgba(39,169,138,0.1);border-radius:16px;padding:26px;cursor:pointer;display:block;text-decoration:none;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,border-color .25s;}
+  .bcard:hover{box-shadow:0 8px 24px rgba(0,0,0,.3),0 0 0 1px rgba(39,169,138,0.2);border-color:rgba(39,169,138,0.2);}
+  .btag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#27a98a;background:rgba(39,169,138,0.12);border:1px solid rgba(39,169,138,0.2);padding:3px 10px;border-radius:4px;margin-bottom:14px;}
+  .b-title{font-family:var(--fh);font-size:15px;font-weight:700;color:#f0f5f4;line-height:1.3;margin-bottom:8px;}
+  .b-excerpt{font-size:12.5px;color:#a8c4bc;line-height:1.6;margin-bottom:12px;}
+  .b-meta{font-size:11.5px;color:#a8c4bc;}
+
+  /* TESTIMONIALS */
+  .tcard{background:#1e2729;border:1px solid rgba(39,169,138,0.1);border-radius:16px;padding:28px;position:relative;overflow:hidden;}
+  .tcard::before{content:'"';position:absolute;top:16px;right:20px;font-size:80px;font-family:Georgia,serif;color:rgba(39,169,138,0.08);line-height:1;pointer-events:none;}
+  .tstars{color:#27a98a;font-size:12px;margin-bottom:16px;letter-spacing:3px;}
+  .tquote{font-size:14px;color:#c4dcd5;line-height:1.8;margin-bottom:22px;font-style:italic;position:relative;}
+  .tauthor{display:flex;align-items:center;gap:10px;}
+  .tavatar{width:38px;height:38px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--accent);font-family:var(--fh);flex-shrink:0;}
+  .tname{font-size:14px;font-weight:600;color:#edf2f0;letter-spacing:-.01em;}
+  .trole{font-size:11.5px;color:#a8c4bc;margin-top:2px;}
+  .tco{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#3dd6b5;margin-top:2px;}
+
+  /* CYBER BOX */
+  .cbox{background:#0f1415;border:1px solid rgba(39,169,138,0.15);border-radius:16px;padding:32px;}
+  .cbox-h{font-family:var(--fh);font-size:18px;font-weight:700;color:#f0f5f4;margin-bottom:10px;}
+  .cbox-p{font-size:13px;color:#a8c4bc;line-height:1.7;margin-bottom:16px;}
+  .stags{display:flex;flex-wrap:wrap;gap:7px;}
+  .stag{font-size:10.5px;font-weight:600;padding:5px 12px;border-radius:6px;background:rgba(39,169,138,.1);color:#35c9a5;border:1px solid rgba(39,169,138,.2);letter-spacing:.02em;}
+
+  /* TOOLKIT */
+  .tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:36px;}
+  .titem{background:#1e2729;border:1px solid rgba(39,169,138,0.08);border-radius:12px;padding:18px 10px;text-align:center;transition:all .22s cubic-bezier(.22,1,.36,1);}
+  .titem:hover{border-color:rgba(39,169,138,0.35);transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.25);background:#243032;}
+  .ticon{font-size:22px;display:flex;align-items:center;justify-content:center;height:40px;margin-bottom:8px;}
+  .tname{font-size:11px;font-weight:500;color:#8fb5ad;letter-spacing:.02em;}
+
+  /* CONTACT FORM */
+  .cinfo{font-size:14px;color:#a8c4bc;line-height:2.1;margin-top:12px;}
+  .cinfo strong{color:#f0f5f4;font-weight:500;}
+  .field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+  .field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(200,228,220,.5);}
+  .field input,.field textarea{background:rgba(39,169,138,.06);border:1px solid rgba(39,169,138,.15);border-radius:10px;padding:13px 16px;font-family:var(--fb);font-size:14px;color:#edf2f0;outline:none;transition:all .2s;}
+  .field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.22);}
+  .field input:focus,.field textarea:focus{border-color:rgba(39,169,138,.5);background:rgba(39,169,138,.09);box-shadow:0 0 0 3px rgba(39,169,138,.08);}
+  .field textarea{min-height:100px;resize:vertical;}
+  .btn-send{background:#27a98a;color:#141a1b;font-family:var(--fb);font-size:14px;font-weight:600;letter-spacing:.02em;padding:14px 28px;border-radius:10px;border:none;cursor:pointer;width:100%;transition:all .22s;margin-top:6px;box-shadow:0 2px 16px rgba(39,169,138,.3);}
+  .btn-send:hover{background:#35c9a5;transform:translateY(-2px);box-shadow:0 6px 24px rgba(53,201,165,.4);}
+
+  /* MARQUEE */
+  .marquee-bar{background:#1c2426;border-top:1px solid rgba(39,169,138,0.08);border-bottom:1px solid rgba(39,169,138,0.08);overflow:hidden;position:relative;padding:2px 0;}
+  .marquee-bar::before,.marquee-bar::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2;}
+  .marquee-bar::before{left:0;background:linear-gradient(to right,#1c2426,transparent);}
+  .marquee-bar::after{right:0;background:linear-gradient(to left,#1c2426,transparent);}
+  .marquee-track{display:flex;width:max-content;animation:marquee 24s linear infinite;}
+  .marquee-track:hover{animation-play-state:paused;}
+  .marquee-item{padding:14px 28px;font-family:var(--fb);font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:rgba(39,169,138,.55);white-space:nowrap;border-right:1px solid rgba(39,169,138,0.08);}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* HERO — real photo background */
+  .hero{min-height:86vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 48px 56px;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(39,169,138,.18) 0%,transparent 70%),linear-gradient(to bottom,rgba(10,18,25,.55) 0%,rgba(10,18,25,.3) 60%,rgba(10,18,25,.7) 100%);}
+  .hero-mesh{display:none;}
+  .hero-dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(61,214,181,.08) 1px,transparent 1px);background-size:40px 40px;}
+  .hero-grid{display:none;}
+  .hero-badge{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#35c9a5;background:rgba(39,169,138,.1);border:1px solid rgba(39,169,138,.25);padding:6px 16px;border-radius:100px;margin-bottom:48px;animation:fadeUp .6s ease both;}
+  .hero h1{position:relative;font-family:var(--fh);font-size:clamp(44px,6.5vw,80px);font-weight:800;line-height:1.04;letter-spacing:-.05em;color:#ffffff;max-width:860px;margin-bottom:24px;animation:fadeUp .6s .1s ease both;text-shadow:0 4px 32px rgba(0,0,0,.4);}
+  .hero h1 em{font-style:normal;color:#3dd6b5;}
+  .hero-sub{position:relative;font-size:17px;font-weight:400;color:rgba(200,228,220,.8);max-width:520px;line-height:1.75;margin-bottom:36px;animation:fadeUp .6s .2s ease both;}
+  .hero-tags{position:relative;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;animation:fadeUp .6s .25s ease both;}
+  .hero-tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(200,228,220,.7);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:6px 14px;border-radius:100px;backdrop-filter:blur(8px);}
+  .hero-btns{position:relative;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;animation:fadeUp .6s .3s ease both;}
+
+  /* PARALLAX */
+  .hero-photo{position:absolute;inset:0;overflow:hidden;}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;filter:brightness(0.22);}
+  .page-hero-photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.18);}
+  .img-divider-inner{position:absolute;inset:0;background-size:cover;background-position:center;}
+  .pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+
+  .img-divider{width:100%;height:380px;position:relative;overflow:hidden;}
+  .img-divider img{width:100%;height:100%;object-fit:cover;display:block;}
+  .img-divider-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,20,21,.5) 0%,rgba(15,20,21,.75) 100%);}
+  .img-divider-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;}
+  .img-divider-title{font-family:var(--fh);font-size:clamp(26px,3.5vw,44px);font-weight:800;color:#fff;letter-spacing:-.05em;margin-bottom:14px;}
+  .img-divider-sub{font-size:16px;color:rgba(255,255,255,.65);max-width:560px;line-height:1.65;}
+
+  /* PHOTO CARD real images */
+  .pcard-img{width:100%;height:240px;overflow:hidden;position:relative;flex-shrink:0;}
+  .pcard-img > div{width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+  .pcard-img img{width:100%;height:100%;object-fit:cover;transform:translateZ(0);}
+  .pcard-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(10,18,25,.65));}
+
+  /* TESTIMONIAL real avatar photos */
+  .tavatar{width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid rgba(46,184,154,0.3);}
+  .tavatar img{width:100%;height:100%;object-fit:cover;}
+
+  /* PAGE HERO BANNER — real photo */
+  .page-hero{padding:88px 56px;position:relative;overflow:hidden;min-height:320px;display:flex;align-items:center;}
+  .page-hero-photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.18);}
+  .page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 90% at 0% 50%,rgba(39,169,138,.22) 0%,transparent 55%),radial-gradient(ellipse 40% 60% at 100% 0%,rgba(45,100,180,.1) 0%,transparent 50%),linear-gradient(135deg,rgba(10,18,25,.3) 0%,transparent 60%);}
+  .page-hero-inner{position:relative;max-width:680px;z-index:1;}
+  .page-hero-dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(61,214,181,.1) 1px,transparent 1px);background-size:28px 28px;}
+  .page-hero-eyebrow{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#35c9a5;margin-bottom:16px;display:inline-flex;align-items:center;gap:8px;}
+  .page-hero-eyebrow::before{content:"";display:block;width:20px;height:1.5px;background:currentColor;border-radius:2px;}
+  .page-hero-title{font-family:var(--fh);font-size:clamp(34px,4vw,56px);font-weight:800;letter-spacing:-.05em;line-height:1.08;color:#ffffff;margin-bottom:18px;}
+  .page-hero-sub{font-size:16px;font-weight:400;color:rgba(200,228,220,.72);line-height:1.75;max-width:600px;}
+
+  /* PROFESSIONAL SCROLL ANIMATIONS */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideLeft{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes slideRight{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes scaleUp{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+
+  .reveal{opacity:1;transform:none;}
+  .reveal.from-left{transform:none;}
+  .reveal.from-right{transform:none;}
+  .reveal.scale{transform:none;}
+  .reveal.visible{opacity:1;transform:none;}
+
+  .reveal-delay-1{transition-delay:.1s;}
+  .reveal-delay-2{transition-delay:.2s;}
+  .reveal-delay-3{transition-delay:.3s;}
+  .reveal-delay-4{transition-delay:.4s;}
+
+  /* FOOTER */
+  footer{background:#0f1415;color:rgba(180,210,202,.6);padding:64px 56px 32px;border-top:1px solid rgba(39,169,138,.08);}
+  .ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(39,169,138,.08);margin-bottom:28px;}
+  .flogo{font-family:var(--fh);font-size:21px;font-weight:700;color:#fff;letter-spacing:-.03em;margin-bottom:12px;}
+  .flogo span{color:var(--accent2);}
+  .fdesc{font-size:12.5px;color:rgba(200,216,212,.65);line-height:1.75;max-width:260px;margin-bottom:16px;}
+  .fcontact{font-size:12.5px;color:rgba(200,216,212,.65);line-height:2;}
+  .fct{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:#27a98a;margin-bottom:16px;}
+  .fl{list-style:none;}
+  .fl li{margin-bottom:11px;}
+  .fl a,.fl button{font-size:13px;color:rgba(180,210,202,.5);background:none;border:none;cursor:pointer;padding:0;font-family:var(--fb);transition:color .2s;}
+  .fl a:hover,.fl button:hover{color:#35c9a5;}
+  .fb{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  .fcopy{font-size:11.5px;color:rgba(200,216,212,.5);}
+  .fsoc{display:flex;gap:16px;}
+  .fsoc a{font-size:12px;color:rgba(200,216,212,.6);text-decoration:none;transition:color .15s;}
+  .fsoc a:hover{color:#3dd6b5;}
+
+  /* BLOCKQUOTE */
+  .bq{padding:22px 28px;background:rgba(39,169,138,.07);border-left:3px solid #27a98a;border-radius:0 12px 12px 0;font-size:14.5px;color:#b8d0c8;line-height:1.8;font-style:italic;max-width:680px;margin-bottom:28px;}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .fu{opacity:1;transform:none;}
+  .fu.vis{opacity:1;}
+
+  /* HAMBURGER MENU */
+  .hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:1px solid rgba(255,255,255,0.1);border-radius:8px;cursor:pointer;padding:7px;z-index:300;background:rgba(255,255,255,0.05);}
+  .nav-mobile-bar{display:none;align-items:center;gap:8px;}
+  .nav-learn{display:none;}
+  .hamburger span{display:block;width:24px;height:2px;background:#edf2f0;border-radius:2px;transition:all .3s;}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* MOBILE DRAWER */
+  .mobile-menu{
+    display:none;position:fixed;top:64px;left:0;right:0;z-index:249;
+    background:rgba(14,20,21,0.97);
+    backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+    border-bottom:1px solid rgba(39,169,138,0.15);
+    flex-direction:column;align-items:stretch;gap:4px;
+    padding:16px 20px 24px;
+    transform:translateY(-10px);opacity:0;
+    transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .25s;
+    pointer-events:none;
+  }
+  .mobile-menu.open{display:flex;transform:translateY(0);opacity:1;pointer-events:all;}
+  .mobile-menu button{
+    font-family:var(--fb);font-size:15px;font-weight:500;color:rgba(237,242,240,0.7);
+    background:none;border:none;cursor:pointer;padding:13px 16px;
+    border-radius:10px;width:100%;text-align:left;
+    transition:all .18s;letter-spacing:0.01em;
+    border-bottom:1px solid rgba(39,169,138,0.07);
+  }
+  .mobile-menu button:last-of-type{border-bottom:none;}
+  .mobile-menu button:hover,.mobile-menu button.active{color:#35c9a5;background:rgba(39,169,138,0.1);}
+  .mobile-menu .nav-talk-mobile{
+    margin-top:12px;font-family:var(--fb);font-size:14.5px;font-weight:600;
+    color:#141a1b;background:#27a98a;padding:13px 24px;border-radius:10px;
+    border:none;cursor:pointer;width:100%;text-align:center;
+    box-shadow:0 2px 12px rgba(39,169,138,0.3);
+  }
+  .mobile-menu .nav-talk-mobile:hover{background:#35c9a5;}
+
+  @media(max-width:1100px){
+    nav{padding:0 28px;}
+    .nav-links button{padding:6px 10px;font-size:12.5px;}
+    .nav-talk{padding:8px 16px;font-size:13px;}
+  }
+
+  @media(max-width:768px){
+    /* NAV — logo + learn more + hamburger only */
+    nav{padding:env(safe-area-inset-top, 0px) 16px 0;height:auto;min-height:64px;padding-top:max(env(safe-area-inset-top, 0px), 12px);}
+    .nav-logo img{height:46px;}
+    .nav-right{display:none;}
+    .hamburger{display:flex;}
+    .nav-divider{display:none;}
+    .nav-mobile-bar{display:flex;align-items:center;gap:10px;}
+    .nav-learn{display:flex;
+      font-family:var(--fb);font-size:12.5px;font-weight:600;letter-spacing:0.02em;
+      color:#141a1b;background:#27a98a;
+      padding:8px 16px;border-radius:8px;border:none;cursor:pointer;
+      white-space:nowrap;box-shadow:0 2px 10px rgba(39,169,138,0.3);
+    }
+    .mobile-menu{top:calc(64px + max(env(safe-area-inset-top, 0px), 12px));}
+
+    /* SECTIONS */
+    .sec{padding:48px 16px;}
+    .hero{padding:80px 16px 40px;min-height:auto;}
+    .page-hero{padding:72px 16px 48px;min-height:auto;}
+    .page-hero-inner{max-width:100%;}
+
+    /* TYPOGRAPHY — smaller across the board */
+    .hero-badge{margin-top:24px;margin-bottom:40px;}
+    .hero h1{font-size:clamp(26px,8vw,42px);letter-spacing:-.04em;}
+    .hero-sub{font-size:13.5px;line-height:1.6;}
+    .sec-h{font-size:clamp(18px,5.5vw,28px);}
+    .sec-p{font-size:13px;line-height:1.7;}
+    .page-hero-title{font-size:clamp(22px,6.5vw,36px);}
+    .page-hero-sub{font-size:13px;}
+    .eyebrow{font-size:9.5px;}
+
+    /* GRIDS — 2 columns for cards, 1 column for split/info */
+    .g1{grid-template-columns:1fr;gap:10px;}
+    .g2{grid-template-columns:1fr 1fr;gap:10px;}
+    .g3{grid-template-columns:1fr 1fr;gap:10px;}
+    .g4{grid-template-columns:1fr 1fr;gap:10px;}
+    .split{flex-direction:column;gap:24px;}
+    .split-l,.split-r{min-width:0;width:100%;}
+
+    /* CARDS — smaller to fit 2 per row */
+    .pcard{flex-direction:column;}
+    .pcard-img{width:100%;min-width:0;height:140px;}
+    .pcard-body{padding:12px 14px 16px;}
+    .pcard-name{font-size:13px;margin-bottom:5px;}
+    .pcard-desc{font-size:11.5px;line-height:1.5;margin-bottom:8px;}
+    .pcard-link{font-size:11.5px;}
+    .card{padding:16px;}
+    .c-title{font-size:13px;}
+    .c-body{font-size:12px;}
+    .c-icon{width:36px;height:36px;margin-bottom:10px;}
+
+    /* HERO TAGS */
+    .hero-tags{gap:5px;}
+    .hero-tag{font-size:9.5px;padding:4px 9px;}
+
+    /* HERO BUTTONS */
+    .hero-btns{flex-direction:column;align-items:center;width:100%;}
+    .hero-btns .btn{width:100%;max-width:260px;justify-content:center;font-size:13px;padding:11px 20px;}
+
+    /* TOOLKIT GRID */
+    .tgrid{grid-template-columns:repeat(3,1fr);gap:7px;}
+    .titem{padding:12px 4px;}
+    .tname{font-size:9px;}
+    .ticon img{width:24px;height:24px;}
+
+    /* FOOTER */
+    footer{padding:40px 16px 20px;}
+    .ft{grid-template-columns:1fr 1fr;gap:20px;}
+    .fb{flex-direction:column;align-items:flex-start;gap:10px;}
+    .fdesc{font-size:11.5px;}
+    .fl a,.fl button{font-size:12px;}
+
+    /* IMAGE DIVIDER */
+    .img-divider{height:220px;}
+    .img-divider-title{font-size:clamp(18px,5.5vw,28px);}
+    .img-divider-sub{font-size:13px;}
+
+    /* ARTICLE PAGES */
+    .sec p.sec-p{font-size:13.5px;}
+
+    /* FEATURED ARTICLE — stack vertically */
+    div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important;}
+    div[style*="height:340px"]{height:200px!important;}
+
+    /* MARQUEE */
+    .marquee-item{padding:10px 16px;font-size:10px;}
+
+    /* TESTIMONIALS */
+    .tcard{padding:20px;}
+    .tquote{font-size:12.5px;}
+
+    /* BLOG CARDS */
+    .bcard{padding:16px;}
+    .b-title{font-size:13.5px;}
+    .b-excerpt{font-size:12px;}
+  }
+
+  @media(max-width:480px){
+    nav{padding:0 12px;height:58px;}
+    .nav-logo img{height:40px;}
+    .nav-learn{font-size:11.5px;padding:7px 13px;}
+    .mobile-menu{top:58px;}
+    .sec{padding:40px 14px;}
+    .hero{padding:48px 14px 36px;}
+    .page-hero{padding:60px 14px 40px;}
+    .tgrid{grid-template-columns:repeat(2,1fr);}
+    footer{padding:36px 14px 18px;}
+    .ft{grid-template-columns:1fr;}
+    .g2{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo" onclick="showPage('home');closeMobileMenu();">
+    <img src="https://static.wixstatic.com/media/0267ac_f79030ad418a4410b6e8948b25d58c2d~mv2.png/v1/crop/x_0,y_352,w_1500,h_502/fill/w_230,h_77,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/FullLogo_Transparent_edited.png" alt="Teramint">
+  </span>
+  <!-- Desktop nav -->
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><button onclick="showPage('expertise')">Expertise</button></li>
+      <li><button onclick="showPage('solutions')">Solutions</button></li>
+      <li><button onclick="showPage('cybersecurity')">Cybersecurity</button></li>
+      <li><button onclick="showPage('resources')">Resources</button></li>
+      <li><button onclick="showPage('about')">About</button></li>
+      <li><button onclick="showPage('contact')">Contact</button></li>
+    </ul>
+    <div class="nav-divider"></div>
+    <button class="nav-talk" onclick="showPage('contact')">Let's Talk</button>
+  </div>
+  <!-- Mobile: Learn More + Hamburger -->
+  <div class="nav-mobile-bar">
+    <button class="nav-learn" onclick="showPage('expertise');closeMobileMenu();">Learn More</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU DRAWER -->
+<div class="mobile-menu" id="mobileMenu">
+  <button onclick="showPage('home');closeMobileMenu();">Home</button>
+  <button onclick="showPage('expertise');closeMobileMenu();">Expertise</button>
+  <button onclick="showPage('solutions');closeMobileMenu();">Solutions</button>
+  <button onclick="showPage('cybersecurity');closeMobileMenu();">Cybersecurity</button>
+  <button onclick="showPage('resources');closeMobileMenu();">Resources</button>
+  <button onclick="showPage('about');closeMobileMenu();">About</button>
+  <button onclick="showPage('contact');closeMobileMenu();">Contact</button>
+  <button class="nav-talk-mobile" onclick="showPage('contact');closeMobileMenu();">Let's Talk</button>
+</div>
+
+<!-- ═══════ PAGE: HOME ═══════ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-photo"><img src="https://i.giphy.com/media/YnexM9LwlwGu4Z1QnS/giphy.gif" alt="" aria-hidden="true"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-mesh"></div>
+    <div class="hero-dots"></div>
+    <div class="hero-badge">The Future of Intelligent Automation</div>
+    <h1>AI Agents That<br><em>Work For You</em></h1>
+    <p class="hero-sub">We build agentic AI systems that plan, decide, and execute — automating complex workflows so your team can focus on what matters.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Agentic AI</span>
+      <span class="hero-tag">Autonomous Agents</span>
+      <span class="hero-tag">AI Workflows</span>
+      <span class="hero-tag">LLM Integration</span>
+      <span class="hero-tag">Cloud Native</span>
+    </div>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="showPage('solutions')">See What's Possible</button>
+      <button class="btn btn-ghost" onclick="showPage('expertise')">How We Work</button>
+    </div>
+  </section>
+
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span class="marquee-item">Agentic AI</span><span class="marquee-item">LLM Orchestration</span><span class="marquee-item">AI Agents</span><span class="marquee-item">RAG Pipelines</span><span class="marquee-item">OpenAI</span><span class="marquee-item">LangChain</span><span class="marquee-item">AWS Bedrock</span><span class="marquee-item">Microsoft Azure AI</span><span class="marquee-item">Apache Kafka</span><span class="marquee-item">Apache Spark</span><span class="marquee-item">Vector Databases</span><span class="marquee-item">Docker</span><span class="marquee-item">Kubernetes</span><span class="marquee-item">ElasticSearch</span><span class="marquee-item">MLOps</span>
+      <span class="marquee-item">Agentic AI</span><span class="marquee-item">LLM Orchestration</span><span class="marquee-item">AI Agents</span><span class="marquee-item">RAG Pipelines</span><span class="marquee-item">OpenAI</span><span class="marquee-item">LangChain</span><span class="marquee-item">AWS Bedrock</span><span class="marquee-item">Microsoft Azure AI</span><span class="marquee-item">Apache Kafka</span><span class="marquee-item">Apache Spark</span><span class="marquee-item">Vector Databases</span><span class="marquee-item">Docker</span><span class="marquee-item">Kubernetes</span><span class="marquee-item">ElasticSearch</span><span class="marquee-item">MLOps</span>
+    </div>
+  </div>
+
+  <section class="sec white">
+    <div class="eyebrow">Our Approach</div>
+    <div class="sec-h">Agentic AI is changing how work gets done — we help you lead that shift.</div>
+    <p class="sec-p">Teramint builds intelligent systems where AI agents don't just assist — they act. From multi-step reasoning to autonomous task execution, we turn your workflows into self-running pipelines that scale without increasing headcount.</p>
+    <div class="g4" style="margin-bottom:32px;">
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span><div class="c-title">Agent Design</div><div class="c-body">We architect multi-agent systems tailored to your specific business logic and data environment.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><div class="c-title">Automation</div><div class="c-body">We replace repetitive manual processes with AI-driven pipelines that run 24/7 without human intervention.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><div class="c-title">Integration</div><div class="c-body">We connect your AI agents to your existing tools — CRMs, ERPs, databases, and APIs — seamlessly.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><div class="c-title">Optimization</div><div class="c-body">We monitor, fine-tune, and evolve your agents over time so they keep improving as your business grows.</div></div>
+    </div>
+    <button class="btn btn-dark" onclick="showPage('solutions')">Explore AI Solutions →</button>
+  </section>
+
+  <section class="sec alt">
+    <div class="eyebrow">What We Build</div>
+    <div class="sec-h" style="margin-bottom:32px;">Intelligent Systems, End to End</div>
+    <div class="g2" style="margin-bottom:16px;">
+      <div class="pcard" onclick="showPage('solutions')" style="cursor:pointer"><div class="pcard-img"><img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=600&q=85" alt="Big Data" loading="lazy" decoding="async"><div class="pcard-img-overlay"></div></div><div class="pcard-body"><div class="pcard-name">Big Data & AI</div><div class="pcard-desc">Feed your AI agents with real-time, high-quality data pipelines built on Spark, Kafka, and Cassandra — the fuel that makes intelligent automation possible.</div><span class="pcard-link">Learn more</span></div></div>
+      <div class="pcard" onclick="showPage('sol-orchestration')" style="cursor:pointer"><div class="pcard-img"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=85" alt="AI Orchestration" loading="lazy" decoding="async"><div class="pcard-img-overlay"></div></div><div class="pcard-body"><div class="pcard-name">AI Orchestration</div><div class="pcard-desc">We design and deploy multi-agent pipelines using LangChain, LlamaIndex, and AWS Bedrock — giving your AI the ability to reason, plan, and act autonomously.</div><span class="pcard-link">Learn more</span></div></div>
+    </div>
+    <div class="g2" style="margin-bottom:16px;">
+      <div class="pcard" onclick="showPage('sol-cloud')" style="cursor:pointer"><div class="pcard-img"><img src="https://images.unsplash.com/photo-1537432376769-00f5c2f4c8d2?w=600&q=85" alt="Cloud" loading="lazy" decoding="async"><div class="pcard-img-overlay"></div></div><div class="pcard-body"><div class="pcard-name">Cloud AI Infrastructure</div><div class="pcard-desc">We build scalable, serverless cloud environments on AWS, Azure, and GCP — purpose-built to host, run, and scale agentic AI workloads reliably.</div><span class="pcard-link">Learn more</span></div></div>
+      <div class="pcard" onclick="showPage('sol-architecture')" style="cursor:pointer"><div class="pcard-img"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=85" alt="Architecture" loading="lazy" decoding="async"><div class="pcard-img-overlay"></div></div><div class="pcard-body"><div class="pcard-name">AI-Native Architecture</div><div class="pcard-desc">We design systems from the ground up to support LLM integration, vector search, and agent memory — so your architecture grows with AI, not against it.</div><span class="pcard-link">Learn more</span></div></div>
+    </div>
+    <div class="g2" style="margin-bottom:16px;">
+      <div class="pcard" onclick="showPage('sol-mlops')" style="cursor:pointer"><div class="pcard-img"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=85" alt="DevOps" loading="lazy" decoding="async"><div class="pcard-img-overlay"></div></div><div class="pcard-body"><div class="pcard-name">MLOps & DevOps</div><div class="pcard-desc">We build CI/CD pipelines for AI — automated model deployment, agent versioning, and real-time monitoring so your intelligent systems stay performant and reliable.</div><span class="pcard-link">Learn more</span></div></div>
+      <div class="pcard" onclick="showPage('sol-integration')" style="cursor:pointer"><div class="pcard-img"><img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=600&q=85" alt="System Integration" loading="lazy" decoding="async"><div class="pcard-img-overlay"></div></div><div class="pcard-body"><div class="pcard-name">Agent Integration</div><div class="pcard-desc">We connect your AI agents to the tools your business already uses — Salesforce, SAP, HubSpot, Slack, and custom APIs — creating a unified intelligent ecosystem.</div><span class="pcard-link">Learn more</span></div></div>
+    </div>
+    <div class="g2" style="margin-bottom:48px;">
+      <div class="pcard" onclick="showPage('sol-agentic')" style="cursor:pointer"><div class="pcard-img"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&q=85" alt="Agentic AI" loading="lazy" decoding="async"><div class="pcard-img-overlay"></div></div><div class="pcard-body"><div class="pcard-name">Agentic AI</div><div class="pcard-desc">Our flagship capability — we build autonomous AI agents that perceive context, reason through problems, and take action across your entire tech stack without human hand-holding.</div><span class="pcard-link">Learn more</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="eyebrow">Under the Hood</div>
+    <div class="sec-h" style="margin-bottom:8px;">What powers your agentic AI system</div>
+    <p class="sec-p">Every agent we build is backed by enterprise-grade infrastructure — the kind that handles real workloads, not just demos. Here's what goes into a production Teramint AI system.</p>
+    <div class="g2" style="margin-bottom:14px;">
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div class="c-title">Vision</div>
+        <div class="c-body" style="line-height:1.8;">
+          <strong style="color:var(--dark);">Automated Data Gathering</strong> — Easily access and collect data from multiple sources including API integration with external systems.<br><br>
+          <strong style="color:var(--dark);">Data Storage</strong> — Secure and scalable data storage supporting both structured and unstructured data.<br><br>
+          <strong style="color:var(--dark);">Data Analysis</strong> — Analytics solution with data visualization, statistical analysis, and machine learning integration.<br><br>
+          <strong style="color:var(--dark);">Data Security</strong> — Comprehensive security with encryption, access control, and two-factor authentication.<br><br>
+          <strong style="color:var(--dark);">Data Sharing</strong> — Secure data sharing with external applications via API integration.<br><br>
+          <strong style="color:var(--dark);">Integration</strong> — Comprehensive integration with ERP, CRM, and other data systems.<br><br>
+          <strong style="color:var(--dark);">Automation</strong> — Automated workflow solution for data collection, processing, and analysis with scheduling and triggers.
+        </div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        <div class="c-title">Design</div>
+        <div class="c-body" style="line-height:1.8;">
+          <strong style="color:var(--dark);">Cloud Computing</strong> — Secure and scalable infrastructure with serverless computing, container technology, and distributed computing.<br><br>
+          <strong style="color:var(--dark);">Data Platform</strong> — Manage your data with support for data wrangling, machine learning, and visualization.<br><br>
+          <strong style="color:var(--dark);">Data Pipelines</strong> — Move data between systems with streaming, batch processing, and real-time processing.<br><br>
+          <strong style="color:var(--dark);">Data APIs</strong> — API layer supporting RESTful APIs, GraphQL, and OpenAPI.<br><br>
+          <strong style="color:var(--dark);">Data Governance</strong> — Manage data quality, security, and compliance with versioning and audit trails.<br><br>
+          <strong style="color:var(--dark);">Data Visualization</strong> — Interactive dashboards and charts.<br><br>
+          <strong style="color:var(--dark);">Monitoring</strong> — System health checks and alerts for your data management solution.
+        </div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <div class="c-title">Execution</div>
+        <div class="c-body" style="line-height:1.8;">
+          <strong style="color:var(--dark);">Application Development</strong> — Web, mobile, and desktop applications using proven frameworks.<br><br>
+          <strong style="color:var(--dark);">Application Integration</strong> — API integration, messaging systems, and data synchronization.<br><br>
+          <strong style="color:var(--dark);">Application Testing</strong> — Automated unit tests, integration tests, and end-to-end tests.<br><br>
+          <strong style="color:var(--dark);">Application Deployment</strong> — Cloud deployment with containerization and serverless computing.<br><br>
+          <strong style="color:var(--dark);">Application Performance</strong> — Request tracing, error tracking, and performance metrics.<br><br>
+          <strong style="color:var(--dark);">Application Security</strong> — Authentication, authorization, and encryption against malicious attacks.<br><br>
+          <strong style="color:var(--dark);">Application Analytics</strong> — User analytics and usage metrics.
+        </div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
+        <div class="c-title">Iteration</div>
+        <div class="c-body" style="line-height:1.8;">
+          <strong style="color:var(--dark);">Automation</strong> — Automated testing, deployment, and updates for applications and data management solutions.<br><br>
+          <strong style="color:var(--dark);">A/B Testing</strong> — Quickly test changes to your applications and data management solutions.<br><br>
+          <strong style="color:var(--dark);">CI/CD</strong> — Continuous Integration/Continuous Delivery pipeline for rapid updates.<br><br>
+          <strong style="color:var(--dark);">Infrastructure as Code (IaC)</strong> — Quickly manage your infrastructure including cloud infrastructure management.<br><br>
+          <strong style="color:var(--dark);">DevOps</strong> — Manage your development and operations processes with automated testing and deployment.<br><br>
+          <strong style="color:var(--dark);">Monitoring</strong> — System health checks, alerting, usage metrics, and anomaly detection.
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: EXPERTISE ═══════ -->
+<div class="page" id="page-expertise">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Expertise</div>
+      <div class="page-hero-title">Built for the Age of AI Agents</div>
+      <div class="page-hero-sub">We combine deep AI expertise with enterprise engineering to build systems that don't just process data — they understand it, act on it, and continuously improve.</div>
+    </div>
+  </div>
+
+  <section class="sec white">
+    <div class="split">
+      <div class="split-l">
+        <div class="eyebrow">Experience</div>
+        <div class="sec-h">We've been at the intersection of data, cloud, and AI since before it was mainstream.</div>
+      </div>
+      <div class="split-r">
+        <ul class="chk">
+          <li>Agentic AI systems that plan, reason, and act autonomously</li>
+          <li>LLM integration with OpenAI, Anthropic, and open-source models</li>
+          <li>RAG pipelines and vector database architecture</li>
+          <li>Real-time data infrastructure on Spark, Kafka, and Cassandra</li>
+          <li>Cloud-native deployments on AWS, Azure, and GCP</li>
+          <li>MLOps pipelines for continuous model deployment and monitoring</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="eyebrow">The Agentic Revolution</div>
+    <div class="sec-h">AI agents are no longer just tools — they're a new kind of teammate.</div>
+    <p class="sec-p">The shift from AI that assists to AI that acts is the biggest productivity unlock in a generation. At Teramint, we build agentic systems grounded in real business context — not demos or prototypes, but production-grade autonomous workflows that deliver measurable outcomes.</p>
+    <div class="g3">
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span><div class="c-title">Agent Strategy</div><div class="c-body">We help you identify where autonomous AI delivers the most impact — from lead qualification to document processing to operations management.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 22V12"/><path d="M20 6C20 6 14 8 12 12c-2-4-8-6-8-6s2 8 8 8"/><path d="M20 6C20 6 22 12 20 16c-2-4-8-4-8-4s4-6 8-10z"/></svg></span><div class="c-title">Human + AI</div><div class="c-body">We design agents that amplify your team, not replace them — keeping humans in control while AI handles the repetitive, time-consuming work.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><div class="c-title">Outcomes First</div><div class="c-body">We measure success by business results — hours saved, revenue unlocked, errors eliminated — not lines of code or models deployed.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></span><div class="c-title">Production Grade</div><div class="c-body">Every system we build is designed for the real world — fault-tolerant, observable, secure, and built to handle edge cases your demos never show you.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><div class="c-title">Explainability</div><div class="c-body">We build agents you can trust — with full logging, decision tracing, and audit trails so you always know what your AI did and why.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><div class="c-title">Cutting Edge</div><div class="c-body">We stay at the frontier — evaluating new models, frameworks, and agent patterns so you get the best available technology, not last year's approach.</div></div>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="eyebrow">How We Build</div>
+    <div class="sec-h">From zero to autonomous — our four-phase delivery model.</div>
+    <p class="sec-p">Building agentic AI that actually works in production requires more than plugging in an API. We follow a rigorous process that ensures your agents are reliable, safe, and aligned with your business goals from day one.</p>
+    <div class="g2">
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span><div class="c-title">Discovery</div><div class="c-body">We map your workflows, data sources, and systems to identify the highest-value automation opportunities and define the agent's scope, tools, and success criteria.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><div class="c-title">Agent Blueprint</div><div class="c-body">We design the agent architecture — choosing the right LLM, memory strategy, tool integrations, and fallback logic before writing a single line of code.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><div class="c-title">Build & Test</div><div class="c-body">We build the agent, connect it to your data and APIs, and run it through extensive testing — including adversarial scenarios and edge cases — before deployment.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M5 3l14 9-14 9V3z"/></svg></span><div class="c-title">Deploy & Evolve</div><div class="c-body">We ship to production, monitor performance in real-time, and continuously improve the agent based on real usage data and your evolving business needs.</div></div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="eyebrow">Why Teramint</div>
+    <div class="sec-h">We don't sell AI hype. We build AI that works.</div>
+    <p class="sec-p">Anyone can wrap an LLM in an API call. Building agentic systems that reliably handle complex, real-world tasks at scale — that requires deep expertise in data engineering, distributed systems, and AI architecture. That's what we bring to every engagement.</p>
+    <p class="bq">"At Teramint, our goal is to turn your most complex workflows into intelligent, autonomous systems — delivering real business value, not proof-of-concept demos."</p>
+    <button class="btn btn-primary" onclick="showPage('contact')">Let's Talk →</button>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: SOLUTIONS ═══════ -->
+<div class="page" id="page-solutions">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Solutions</div>
+      <div class="page-hero-title">Agentic AI Solutions for Modern Businesses</div>
+      <div class="page-hero-sub">From autonomous workflow automation to intelligent data pipelines — we build the systems that put AI to work across your entire organization.</div>
+    </div>
+  </div>
+
+  <section class="sec white">
+    <div class="eyebrow">What We Build</div>
+    <div class="sec-h" style="margin-bottom:32px;">Intelligent Systems, End to End</div>
+    <div class="g3" style="margin-bottom:16px;">
+      <div class="pcard" onclick="showPage('sol-orchestration')"><div class="pcard-img"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=85" alt="AI Orchestration" loading="lazy" decoding="async"><div class="pcard-img-overlay"></div></div><div class="pcard-body"><div class="pcard-name">AI Orchestration</div><div class="pcard-desc">We design and deploy multi-agent pipelines using LangChain, LlamaIndex, and AWS Bedrock — giving your AI the ability to reason, plan, and act autonomously.</div><span class="pcard-link">Learn more</span></div></div>
+      <div class="pcard" onclick="showPage('sol-cloud')" style="cursor:pointer"><div class="pcard-img"><img src="https://images.unsplash.com/photo-1537432376769-00f5c2f4c8d2?w=600&q=85" alt="Cloud" loading="lazy" decoding="async"><div class="pcard-img-overlay"></div></div><div class="pcard-body"><div class="pcard-name" onclick="showPage('sol-cloud')" style="cursor:pointer">Cloud AI Infrastructure</div><div class="pcard-desc">We build scalable, serverless cloud environments on AWS, Azure, and GCP — purpose-built to host, run, and scale agentic AI workloads reliably.</div><span class="pcard-link">Learn more</span></div></div>
+      <div class="pcard" onclick="showPage('sol-architecture')" style="cursor:pointer"><div class="pcard-img"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=85" alt="Architecture" loading="lazy" decoding="async"><div class="pcard-img-overlay"></div></div><div class="pcard-body"><div class="pcard-name">AI-Native Architecture</div><div class="pcard-desc">We design systems from the ground up to support LLM integration, vector search, and agent memory — so your architecture grows with AI, not against it.</div><span class="pcard-link">Learn more</span></div></div>
+    </div>
+    <div class="g3" style="margin-bottom:16px;">
+      <div class="pcard" onclick="showPage('sol-mlops')" style="cursor:pointer"><div class="pcard-img"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=85" alt="DevOps" loading="lazy" decoding="async"><div class="pcard-img-overlay"></div></div><div class="pcard-body"><div class="pcard-name">MLOps & DevOps</div><div class="pcard-desc">We build CI/CD pipelines for AI — automated model deployment, agent versioning, and real-time monitoring so your intelligent systems stay performant and reliable.</div><span class="pcard-link">Learn more</span></div></div>
+      <div class="pcard" onclick="showPage('sol-integration')" style="cursor:pointer"><div class="pcard-img"><img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=600&q=85" alt="System Integration" loading="lazy" decoding="async"><div class="pcard-img-overlay"></div></div><div class="pcard-body"><div class="pcard-name">Agent Integration</div><div class="pcard-desc">We connect your AI agents to the tools your business already uses — Salesforce, SAP, HubSpot, Slack, and custom APIs — creating a unified intelligent ecosystem.</div><span class="pcard-link">Learn more</span></div></div>
+      <div class="pcard" onclick="showPage('sol-agentic')" style="cursor:pointer"><div class="pcard-img"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&q=85" alt="Agentic AI" loading="lazy" decoding="async"><div class="pcard-img-overlay"></div></div><div class="pcard-body"><div class="pcard-name">Agentic AI</div><div class="pcard-desc">Our flagship capability — we build autonomous AI agents that perceive context, reason through problems, and take action across your entire tech stack without human hand-holding.</div><span class="pcard-link">Learn more</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="eyebrow">Under the Hood</div>
+    <div class="sec-h" style="margin-bottom:8px;">What powers your agentic AI system</div>
+    <p class="sec-p">Every agent we build is backed by enterprise-grade infrastructure — the kind that handles real workloads, not just demos. Here's what goes into a production Teramint AI system.</p>
+    <div class="g2" style="margin-bottom:14px;">
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div class="c-title">Vision</div>
+        <div class="c-body" style="line-height:1.8;">
+          <strong style="color:var(--dark);">Automated Data Gathering</strong> — Easily access and collect data from multiple sources including API integration with external systems.<br><br>
+          <strong style="color:var(--dark);">Data Storage</strong> — Secure and scalable data storage supporting both structured and unstructured data.<br><br>
+          <strong style="color:var(--dark);">Data Analysis</strong> — Analytics solution with data visualization, statistical analysis, and machine learning integration.<br><br>
+          <strong style="color:var(--dark);">Data Security</strong> — Comprehensive security with encryption, access control, and two-factor authentication.<br><br>
+          <strong style="color:var(--dark);">Data Sharing</strong> — Secure data sharing with external applications via API integration.<br><br>
+          <strong style="color:var(--dark);">Integration</strong> — Comprehensive integration with ERP, CRM, and other data systems.<br><br>
+          <strong style="color:var(--dark);">Automation</strong> — Automated workflow solution for data collection, processing, and analysis with scheduling and triggers.
+        </div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        <div class="c-title">Design</div>
+        <div class="c-body" style="line-height:1.8;">
+          <strong style="color:var(--dark);">Cloud Computing</strong> — Secure and scalable infrastructure with serverless computing, container technology, and distributed computing.<br><br>
+          <strong style="color:var(--dark);">Data Platform</strong> — Manage your data with support for data wrangling, machine learning, and visualization.<br><br>
+          <strong style="color:var(--dark);">Data Pipelines</strong> — Move data between systems with streaming, batch processing, and real-time processing.<br><br>
+          <strong style="color:var(--dark);">Data APIs</strong> — API layer supporting RESTful APIs, GraphQL, and OpenAPI.<br><br>
+          <strong style="color:var(--dark);">Data Governance</strong> — Manage data quality, security, and compliance with versioning and audit trails.<br><br>
+          <strong style="color:var(--dark);">Data Visualization</strong> — Interactive dashboards and charts.<br><br>
+          <strong style="color:var(--dark);">Monitoring</strong> — System health checks and alerts for your data management solution.
+        </div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <div class="c-title">Execution</div>
+        <div class="c-body" style="line-height:1.8;">
+          <strong style="color:var(--dark);">Application Development</strong> — Web, mobile, and desktop applications using proven frameworks.<br><br>
+          <strong style="color:var(--dark);">Application Integration</strong> — API integration, messaging systems, and data synchronization.<br><br>
+          <strong style="color:var(--dark);">Application Testing</strong> — Automated unit tests, integration tests, and end-to-end tests.<br><br>
+          <strong style="color:var(--dark);">Application Deployment</strong> — Cloud deployment with containerization and serverless computing.<br><br>
+          <strong style="color:var(--dark);">Application Performance</strong> — Request tracing, error tracking, and performance metrics.<br><br>
+          <strong style="color:var(--dark);">Application Security</strong> — Authentication, authorization, and encryption against malicious attacks.<br><br>
+          <strong style="color:var(--dark);">Application Analytics</strong> — User analytics and usage metrics.
+        </div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
+        <div class="c-title">Iteration</div>
+        <div class="c-body" style="line-height:1.8;">
+          <strong style="color:var(--dark);">Automation</strong> — Automated testing, deployment, and updates for applications and data management solutions.<br><br>
+          <strong style="color:var(--dark);">A/B Testing</strong> — Quickly test changes to your applications and data management solutions.<br><br>
+          <strong style="color:var(--dark);">CI/CD</strong> — Continuous Integration/Continuous Delivery pipeline for rapid updates.<br><br>
+          <strong style="color:var(--dark);">Infrastructure as Code (IaC)</strong> — Quickly manage your infrastructure including cloud infrastructure management.<br><br>
+          <strong style="color:var(--dark);">DevOps</strong> — Manage your development and operations processes with automated testing and deployment.<br><br>
+          <strong style="color:var(--dark);">Monitoring</strong> — System health checks, alerting, usage metrics, and anomaly detection.
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: CYBERSECURITY ═══════ -->
+<div class="page" id="page-cybersecurity">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.15);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Cybersecurity</div>
+      <div class="page-hero-title">Cybersecurity Awareness Training</div>
+      <div class="page-hero-sub">A SaaS Platform and Managed Service Provider (MSP) — a comprehensive training program tailored to prepare and educate rank-and-file employees for the challenges of safeguarding their organizations' valuable digital assets against all possible cyber threats.</div>
+    </div>
+  </div>
+
+  <section class="sec white">
+    <div class="eyebrow">Module Objectives</div>
+    <div class="sec-h" style="margin-bottom:28px;">What Employees Will Learn</div>
+    <div class="g1" style="margin-bottom:12px;">
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div class="c-title">A. Understanding Cybersecurity</div><div class="c-body">Familiarize employees with the basics of cybersecurity, its importance, and potential risks.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="c-title">B. Recognizing Threats</div><div class="c-body">Help employees identify common cybersecurity threats and vulnerabilities.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div class="c-title">C. Protecting Data</div><div class="c-body">Provide knowledge and strategies for safeguarding sensitive government and organizational data.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><div class="c-title">D. Safe Online Behavior</div><div class="c-body">Educate employees on safe online practices and responsible internet usage.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span><div class="c-title">E. Incident Response</div><div class="c-body">Train employees on how to respond in the event of a cybersecurity incident.</div></div>
+    </div>
+
+    <div class="eyebrow">Module Content</div>
+    <div class="sec-h" style="margin-bottom:28px;">Full Training Curriculum</div>
+    <div class="g2" style="margin-bottom:14px;">
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+        <div class="c-title">Introduction to Cybersecurity &amp; Password Security</div>
+        <div class="c-body" style="line-height:1.8;">
+          Covers the importance of cybersecurity in the government sector and key cybersecurity concepts and terminology.<br><br>
+          <strong style="color:var(--dark);">Common vulnerabilities:</strong> Outdated software and systems · Weak passwords · Unsecured wireless networks · Sharing sensitive information online · Unauthorized access.
+        </div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <div class="c-title">Social Engineering &amp; Safe Online Practices</div>
+        <div class="c-body" style="line-height:1.8;">
+          Social media safety · Email security · Web browsing best practices · Avoiding public Wi-Fi risks · Identifying suspicious websites and emails.
+        </div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></span>
+        <div class="c-title">Incident Reporting</div>
+        <div class="c-body" style="line-height:1.8;">
+          Reporting security incidents to the IT department · Steps to take in the event of a data breach · Government policies and procedures for handling security incidents.
+        </div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <div class="c-title">Secure Communication &amp; Mobile Security</div>
+        <div class="c-body" style="line-height:1.8;">
+          Secure email communication · Mobile device security · Encrypted messaging and secure email platforms · Protecting sensitive phone calls and video conferences.
+        </div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+        <div class="c-title">Security Tools &amp; Resources</div>
+        <div class="c-body" style="line-height:1.8;">
+          Introduction to security software (firewalls, antivirus, anti-malware) · Secure software development · Reporting security concerns and incidents.
+        </div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
+        <div class="c-title">Cyberthreats Landscape</div>
+        <div class="c-body" style="line-height:1.8;">
+          Malware (viruses, ransomware, spyware) · Phishing and social engineering attacks · Insider threats · DDoS attacks · Password attacks.
+        </div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <div class="c-title">Data Protection &amp; Privacy</div>
+        <div class="c-body" style="line-height:1.8;">
+          Data classification and handling · Encryption and secure communication · Password best practices · Multi-factor authentication (MFA) · Secure file sharing and storage.
+        </div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></span>
+        <div class="c-title">Phishing &amp; Malware Awareness</div>
+        <div class="c-body" style="line-height:1.8;">
+          How to recognize phishing emails · Reporting suspicious emails · Phishing case studies.
+        </div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+        <div class="c-title">Secure Remote Work</div>
+        <div class="c-body" style="line-height:1.8;">
+          Best practices for remote work security · Using VPNs and secure connections · Securing home Wi-Fi networks · Network security · Secure browsing · Physical security.
+        </div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
+        <div class="c-title">Security Policies &amp; Compliance</div>
+        <div class="c-body" style="line-height:1.8;">
+          Government cybersecurity policies and regulations · The role of employees in maintaining compliance · Cybersecurity policies and procedures · Security updates and patch management.
+        </div>
+      </div>
+    </div>
+    <div style="background:rgba(46,184,154,.1);border:1px solid rgba(46,184,154,.3);border-radius:12px;padding:24px;text-align:center;margin-bottom:40px;">
+      <p style="font-size:15px;font-weight:600;color:#e8edec;margin-bottom:12px;">Get our Cybersecurity Awareness Training today for you and your team, and stay one step ahead of cyber risks.</p>
+      <button class="btn btn-dark" onclick="showPage('contact')">Message Us →</button>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="eyebrow">Our Advantage</div>
+    <div class="sec-h" style="margin-bottom:28px;">How We Protect You</div>
+    <div class="g1" style="margin-bottom:12px;">
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><div class="c-title">Rapid Response</div><div class="c-body">In the face of a cyber incident, time is of the essence. Teramint's experts respond swiftly to mitigate the impact, minimizing data loss and potential damage.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span><div class="c-title">Comprehensive Analysis</div><div class="c-body">We conduct comprehensive forensic investigations to understand the nature of the breach and identify entry points — addressing immediate concerns and bolstering long-term security.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span><div class="c-title">Security Fortification</div><div class="c-body">Our team implements robust security measures, addressing vulnerabilities and reinforcing your digital defenses to prevent future attacks.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><div class="c-title">Data Recovery</div><div class="c-body">If data loss occurs, Teramint assists with data recovery and restoration, ensuring that critical information remains intact.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div class="c-title">Proactive Defense</div><div class="c-body">Beyond recovery, we work with you to stay ahead of cyber threats. Our cybersecurity awareness training empowers your organization to proactively protect against potential threats.</div></div>
+    </div>
+
+    <div class="eyebrow">Industries We Protect</div>
+    <div class="sec-h" style="margin-bottom:8px;">Top 5 Ransomware-Prone Industries in the US</div>
+    <p class="sec-p">Protect Your Future: The Urgent Need for Cybersecurity Across These Critical Sectors</p>
+    <div class="g3">
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span><div class="c-title">Financial Sector</div><div class="c-body">Financial institutions house vast amounts of sensitive financial data. A ransomware attack can result in not only financial losses but also a loss of trust and credibility, which can be challenging to rebuild.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span><div class="c-title">Government Sector</div><div class="c-body">Government agencies are entrusted with critical infrastructure and sensitive national data. Ransomware attacks can result in compromised national security and personal information, posing a severe threat to national stability and safety.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><div class="c-title">Healthcare Sector</div><div class="c-body">The healthcare sector is vulnerable to ransomware attacks because it stores a large amount of sensitive patient data, such as medical records and financial information.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><div class="c-title">Education Sector</div><div class="c-body">Educational institutions store a wealth of student data and intellectual property. Ransomware attacks can disrupt learning, compromise student data, and hinder the free flow of information and knowledge.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><div class="c-title">Energy Sector</div><div class="c-body">The energy sector plays a pivotal role in the country's infrastructure. Ransomware attacks can disrupt energy production, potentially leading to power outages and impacting millions.</div></div>
+    </div>
+    <p class="bq" style="margin-top:36px;">"At Teramint, we don't just protect your data — we empower your team with the knowledge and tools to stay ahead of evolving cyber threats."</p>
+    <button class="btn btn-dark" onclick="showPage('contact')">Let's Talk →</button>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: RESOURCES ═══════ -->
+<div class="page" id="page-resources">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Resources</div>
+      <div class="page-hero-title">Agentic AI Insights</div>
+      <div class="page-hero-sub">Perspectives on agentic AI, intelligent automation, and the data infrastructure powering the next generation of software.</div>
+    </div>
+  </div>
+
+  <!-- Featured Article -->
+  <section class="sec white">
+    <div class="eyebrow">Featured</div>
+    <div class="sec-h" style="margin-bottom:32px;">From Our Blog</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;background:#1e2729;border:1px solid rgba(39,169,138,0.12);border-radius:20px;overflow:hidden;margin-bottom:48px;">
+      <div style="height:340px;overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=85" alt="Agentic AI" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div style="padding:40px 40px 40px 24px;">
+        <span class="btag" style="margin-bottom:16px;display:inline-block;">Agentic AI + Big Data</span>
+        <div style="font-family:var(--fh);font-size:22px;font-weight:700;color:#edf2f0;line-height:1.3;margin-bottom:14px;letter-spacing:-.03em;">IoT Transforms Transactions with Apache Spark</div>
+        <p style="font-size:14.5px;color:#8fb5ad;line-height:1.75;margin-bottom:24px;">IoT generates continuous streams of transactional data — exactly the kind of real-time feed that agentic AI systems need to make autonomous decisions. Apache Spark makes that pipeline possible at scale, enabling agents to act on live data rather than stale snapshots.</p>
+        <div style="font-size:12px;color:#6e8e86;margin-bottom:20px;">Dec 18, 2022 · 1 min read</div>
+        <button class="btn btn-primary" onclick="showPage('article-spark')">Read Article →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- All Articles -->
+  <section class="sec alt">
+    <div class="eyebrow">All Articles</div>
+    <div class="sec-h" style="margin-bottom:32px;">Explore Our Thinking</div>
+    <div class="g3" style="margin-bottom:48px;">
+
+      <div class="bcard" onclick="showPage('article-spark')" style="cursor:pointer;">
+        <div style="height:180px;overflow:hidden;border-radius:10px;margin-bottom:16px;">
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=85" alt="IoT Spark" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <span class="btag">Agentic AI + Big Data</span>
+        <div class="b-title">IoT Transforms Transactions with Apache Spark</div>
+        <div class="b-excerpt">IoT generates continuous real-time data feeds — exactly what agentic AI needs to make autonomous decisions at scale.</div>
+        <div class="b-meta">Dec 18, 2022 · 1 min read</div>
+      </div>
+
+      <div class="bcard" onclick="showPage('article-healthcare')" style="cursor:pointer;">
+        <div style="height:180px;overflow:hidden;border-radius:10px;margin-bottom:16px;">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=85" alt="Healthcare AI" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <span class="btag">Agentic AI + Healthcare</span>
+        <div class="b-title">IoT and Big Data Are Advancing Healthcare</div>
+        <div class="b-excerpt">Real-time patient data from IoT devices powers autonomous monitoring agents that surface insights without waiting for human review.</div>
+        <div class="b-meta">Dec 12, 2022 · 1 min read</div>
+      </div>
+
+      <div class="bcard" onclick="showPage('article-agentic')" style="cursor:pointer;">
+        <div style="height:180px;overflow:hidden;border-radius:10px;margin-bottom:16px;">
+          <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&q=85" alt="Agentic AI" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <span class="btag">Agentic AI</span>
+        <div class="b-title">What Makes an AI Agent Truly Autonomous?</div>
+        <div class="b-excerpt">Not all AI is agentic. We break down the key ingredients — reasoning, tool use, memory, and planning — that separate a real agent from a glorified chatbot.</div>
+        <div class="b-meta">4 min read</div>
+      </div>
+
+      <div class="bcard" onclick="showPage('article-llm')" style="cursor:pointer;">
+        <div style="height:180px;overflow:hidden;border-radius:10px;margin-bottom:16px;">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=85" alt="LLM Orchestration" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <span class="btag">LLM Engineering</span>
+        <div class="b-title">LangChain vs LlamaIndex: Choosing the Right Orchestration Framework</div>
+        <div class="b-excerpt">Two leading frameworks, very different design philosophies. Here's how we decide which one to use — and when we build our own.</div>
+        <div class="b-meta">5 min read</div>
+      </div>
+
+      <div class="bcard" onclick="showPage('article-rag')" style="cursor:pointer;">
+        <div style="height:180px;overflow:hidden;border-radius:10px;margin-bottom:16px;">
+          <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&q=85" alt="RAG Pipelines" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <span class="btag">AI Architecture</span>
+        <div class="b-title">Building Production RAG Pipelines That Actually Work</div>
+        <div class="b-excerpt">Most RAG demos look great until they hit real data. We cover the chunking, embedding, retrieval, and reranking strategies that make the difference in production.</div>
+        <div class="b-meta">6 min read</div>
+      </div>
+
+      <div class="bcard" onclick="showPage('article-mlops')" style="cursor:pointer;">
+        <div style="height:180px;overflow:hidden;border-radius:10px;margin-bottom:16px;">
+          <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=600&q=85" alt="MLOps" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <span class="btag">MLOps</span>
+        <div class="b-title">MLOps for Agentic Systems: Beyond Model Deployment</div>
+        <div class="b-excerpt">Deploying an LLM is just the beginning. Monitoring agents in production requires new observability patterns — here's our approach.</div>
+        <div class="b-meta">4 min read</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Key Concepts -->
+  <section class="sec white">
+    <div class="eyebrow">Key Concepts</div>
+    <div class="sec-h" style="margin-bottom:32px;">Agentic AI Explained</div>
+    <div class="g3" style="margin-bottom:48px;">
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+        <div class="c-title">What is an AI Agent?</div>
+        <div class="c-body">An AI agent is a system that perceives its environment, makes decisions, and takes actions to achieve a goal — autonomously, without needing a human to direct every step.</div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <div class="c-title">What is RAG?</div>
+        <div class="c-body">Retrieval-Augmented Generation (RAG) grounds your AI in your own data — letting agents answer questions and make decisions based on your documents, databases, and knowledge bases.</div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
+        <div class="c-title">What is LLM Orchestration?</div>
+        <div class="c-body">Orchestration connects your LLM to tools, memory, and other agents — turning a single model into a coordinated system capable of multi-step reasoning and complex task execution.</div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
+        <div class="c-title">What is a Vector Database?</div>
+        <div class="c-body">Vector databases store data as mathematical embeddings, enabling AI agents to find semantically similar information instantly — the backbone of fast, accurate RAG pipelines.</div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
+        <div class="c-title">What is Agent Safety?</div>
+        <div class="c-body">Agent safety ensures autonomous systems act within defined boundaries — with guardrails, human-in-the-loop checkpoints, and audit trails so you stay in control of every decision.</div>
+      </div>
+      <div class="card">
+        <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span>
+        <div class="c-title">What is Multi-Agent Architecture?</div>
+        <div class="c-body">Multiple specialized agents working in parallel — one researches, one writes, one reviews. Multi-agent systems divide complex tasks so each agent focuses on what it does best.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sec dark" style="text-align:center;">
+    <div class="eyebrow">Get Started</div>
+    <div class="sec-h" style="max-width:600px;margin:0 auto 16px;">Ready to put agentic AI to work in your business?</div>
+    <p class="sec-p" style="max-width:520px;margin:0 auto 32px;">Our team is ready to explore what's possible. Whether you're just starting out or ready to scale, we'll help you build something that actually works.</p>
+    <button class="btn btn-primary" onclick="showPage('contact')">Talk to our team →</button>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: ABOUT ═══════ -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.15);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">About</div>
+      <div class="page-hero-title">Who We Are</div>
+      <div class="page-hero-sub">TeraMint Technologies LLC is a Chicago-based AI engineering firm specializing in agentic AI systems, intelligent automation, and the data infrastructure that powers them.</div>
+    </div>
+  </div>
+  <section class="sec white">
+    <div class="split">
+      <div class="split-l">
+        <div class="eyebrow">Our Story</div>
+        <div class="sec-h">AI Engineers Who Ship to Production</div>
+        <p class="sec-p">We are a team of AI engineers, data architects, and cloud specialists passionate about building systems where AI doesn't just assist — it acts. We go beyond prototypes, delivering production-grade agentic AI that runs reliably at scale and drives measurable business outcomes.</p>
+        <p class="sec-p">We specialize in the full agentic AI stack — from LLM selection and prompt engineering to multi-agent orchestration, tool use, memory systems, and production deployment. Every solution is built for your specific context, not adapted from a generic template.</p>
+        <p class="sec-p">Based in Chicago, we work with businesses across the US that are ready to move from AI experimentation to AI execution. If you've been told AI can transform your business but haven't seen it happen yet — that's exactly the gap we close.</p>
+        <button class="btn btn-dark" onclick="showPage('contact')">Get in Touch →</button>
+      </div>
+      <div class="split-r">
+        <div class="card" style="margin-bottom:14px;">
+          <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <div class="c-title">Our Mission</div>
+          <div class="c-body">Our mission is to help businesses reach their goals by providing them with the best technology solutions and support. We are driven by the conviction that our clients deserve access to the best possible technology solutions and services, tailored to their needs and budget.<br><br>We offer end-to-end agentic AI services — from strategy and agent design through to deployment and ongoing optimization. Our team brings deep expertise in LLMs, multi-agent orchestration, data engineering, and cloud infrastructure, with a proven track record of shipping AI that delivers real ROI.<br><br>We build production-grade AI systems that perform reliably under real-world conditions — not just in demos. We take pride in our work and believe in building lasting, trust-based relationships with every client.</div>
+        </div>
+        <div class="g3" style="gap:10px;">
+          <div class="card" style="padding:20px;">
+            <span class="c-icon" style="font-size:22px;">💡</span>
+            <div class="c-title" style="font-size:14px;">Innovation</div>
+            <div class="c-body" style="font-size:12.5px;">We push the frontier of what agentic AI can do — bringing the latest models, frameworks, and patterns to every engagement.</div>
+          </div>
+          <div class="card" style="padding:20px;">
+            <span class="c-icon" style="font-size:22px;">⭐</span>
+            <div class="c-title" style="font-size:14px;">Excellence</div>
+            <div class="c-body" style="font-size:12.5px;">We build production-grade AI systems that perform reliably under real-world conditions — not just in demos.</div>
+          </div>
+          <div class="card" style="padding:20px;">
+            <span class="c-icon" style="font-size:22px;">🤝</span>
+            <div class="c-title" style="font-size:14px;">Trust</div>
+            <div class="c-body" style="font-size:12.5px;">We build trust by being transparent about what AI can and cannot do — and consistently delivering on what we promise.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt">
+    <div class="eyebrow">Our Toolkit</div>
+    <div class="sec-h">Technologies We Work With</div>
+    <div class="tgrid">
+      <div class="titem"><span class="ticon"><img src="https://cdn.worldvectorlogo.com/logos/amazon-web-services-2.svg" alt="AWS" style="width:32px;height:32px;object-fit:contain;filter:brightness(1.2);"></span><div class="tname">AWS</div></div>
+      <div class="titem"><span class="ticon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="Azure" style="width:32px;height:32px;object-fit:contain;"></span><div class="tname">Azure</div></div>
+      <div class="titem"><span class="ticon"><svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="8" fill="#d6001c"/><text x="50" y="38" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="22" fill="white">RACK</text><text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="22" fill="white">SPACE</text></svg></span><div class="tname">Rackspace</div></div>
+      <div class="titem"><span class="ticon"><img src="https://cdn.simpleicons.org/apachespark/E25A1C" alt="Spark" style="width:32px;height:32px;object-fit:contain;"></span><div class="tname">Spark</div></div>
+      <div class="titem"><span class="ticon"><img src="https://cdn.simpleicons.org/apachehadoop/66CCFF" alt="Hadoop" style="width:32px;height:32px;object-fit:contain;"></span><div class="tname">Hadoop</div></div>
+      <div class="titem"><span class="ticon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg" alt="Kafka" style="width:32px;height:32px;object-fit:contain;filter:invert(1) brightness(0.85);"></span><div class="tname">Kafka</div></div>
+      <div class="titem"><span class="ticon"><svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="8" fill="#35c9a5" opacity="0.15"/><text x="50" y="58" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="28" fill="#35c9a5">STM</text></svg></span><div class="tname">Storm</div></div>
+      <div class="titem"><span class="ticon"><img src="https://cdn.simpleicons.org/apachecassandra/1287B1" alt="Cassandra" style="width:32px;height:32px;object-fit:contain;"></span><div class="tname">Cassandra</div></div>
+      <div class="titem"><span class="ticon"><img src="https://cdn.simpleicons.org/elasticsearch/35c9a5" alt="ElasticSearch" style="width:32px;height:32px;object-fit:contain;"></span><div class="tname">ElasticSearch</div></div>
+      <div class="titem"><span class="ticon"><img src="https://cdn.simpleicons.org/kibana/35c9a5" alt="Kibana" style="width:32px;height:32px;object-fit:contain;"></span><div class="tname">Kibana</div></div>
+      <div class="titem"><span class="ticon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" style="width:32px;height:32px;object-fit:contain;"></span><div class="tname">Docker</div></div>
+      <div class="titem"><span class="ticon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ansible/ansible-original.svg" alt="Ansible" style="width:32px;height:32px;object-fit:contain;"></span><div class="tname">Ansible</div></div>
+      <div class="titem"><span class="ticon"><img src="https://cdn.simpleicons.org/puppet/FFAE1A" alt="Puppet" style="width:32px;height:32px;object-fit:contain;"></span><div class="tname">Puppet</div></div>
+      <div class="titem"><span class="ticon"><img src="https://cdn.simpleicons.org/chef/F09820" alt="Chef" style="width:32px;height:32px;object-fit:contain;"></span><div class="tname">Chef</div></div>
+      <div class="titem"><span class="ticon"><img src="https://cdn.simpleicons.org/vagrant/1868F2" alt="Vagrant" style="width:32px;height:32px;object-fit:contain;"></span><div class="tname">Vagrant</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: SOL-AGENTIC ═══════ -->
+<div class="page" id="page-sol-agentic">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Solutions → Agentic AI</div>
+      <div class="page-hero-title">Agentic AI</div>
+      <div class="page-hero-sub">Autonomous AI agents that perceive context, reason through problems, and take action across your entire tech stack — without human hand-holding.</div>
+    </div>
+  </div>
+  <section class="sec white">
+    <div class="eyebrow">What We Build</div>
+    <div class="sec-h">AI that doesn't just answer — it acts.</div>
+    <p class="sec-p">Agentic AI is our flagship capability. We build systems where AI agents take sequences of actions, use tools, access live data, and complete complex multi-step tasks end-to-end — just like a skilled employee would, but at machine speed and scale.</p>
+    <div class="g3">
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><div class="c-title">Task Automation</div><div class="c-body">Agents that handle multi-step business processes end-to-end — research, draft, review, send — without a human in the loop for every step.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div class="c-title">Reasoning Pipelines</div><div class="c-body">We implement chain-of-thought and ReAct reasoning so your agents can break down complex problems and solve them step by step.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><div class="c-title">Tool Use</div><div class="c-body">We equip agents with the right tools — web search, code execution, database queries, API calls — so they can gather information and take action in the real world.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><div class="c-title">Memory Systems</div><div class="c-body">Short-term and long-term memory so agents remember context across sessions — learning from past interactions to improve over time.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div class="c-title">Multi-Agent Systems</div><div class="c-body">Orchestrate teams of specialized agents — a planner, a researcher, a writer, a reviewer — working in parallel to complete large, complex tasks faster.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span><div class="c-title">Guardrails & Safety</div><div class="c-body">Human-in-the-loop checkpoints, output validation, and audit trails ensure your agents stay within defined boundaries and are always explainable.</div></div>
+    </div>
+  </section>
+  <section class="sec dark" style="text-align:center;">
+    <div class="sec-h" style="max-width:560px;margin:0 auto 16px;">Ready to deploy your first AI agent?</div>
+    <p class="sec-p" style="max-width:500px;margin:0 auto 28px;">Let's talk about where autonomous AI can deliver the most impact in your business.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="showPage('contact')">Get Started →</button>
+      <button class="btn btn-ghost" onclick="showPage('solutions')">← Back to Solutions</button>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: SOL-ORCHESTRATION ═══════ -->
+<div class="page" id="page-sol-orchestration">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Solutions → AI Orchestration</div>
+      <div class="page-hero-title">AI Orchestration</div>
+      <div class="page-hero-sub">Multi-agent pipelines using LangChain, LlamaIndex, and AWS Bedrock — giving your AI the ability to reason, plan, and act autonomously at scale.</div>
+    </div>
+  </div>
+  <section class="sec white">
+    <div class="eyebrow">What We Build</div>
+    <div class="sec-h">The engine that coordinates your AI agents.</div>
+    <p class="sec-p">Orchestration is what transforms a single LLM call into a coordinated intelligent system. We design and deploy the pipelines, routers, and memory layers that let your agents work together — sharing context, handing off tasks, and completing complex workflows end-to-end.</p>
+    <div class="g2">
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><div class="c-title">LangChain Pipelines</div><div class="c-body">We build production LangChain pipelines — chains, routers, agents, and retrievers — optimized for reliability and low latency in real workloads.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><div class="c-title">LlamaIndex RAG</div><div class="c-body">We implement LlamaIndex for document intelligence — ingesting, indexing, and retrieving from your knowledge base so agents always have the right context.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><div class="c-title">AWS Bedrock</div><div class="c-body">Enterprise-grade agent deployment on AWS Bedrock — using Anthropic Claude, Amazon Titan, and other foundation models with built-in security and compliance.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><div class="c-title">Model Router</div><div class="c-body">We build intelligent routing layers that send each task to the right model — balancing cost, speed, and capability across GPT-4, Claude, Mistral, and others.</div></div>
+    </div>
+  </section>
+  <section class="sec dark" style="text-align:center;">
+    <div class="sec-h" style="max-width:560px;margin:0 auto 16px;">Let's orchestrate your AI system.</div>
+    <p class="sec-p" style="max-width:500px;margin:0 auto 28px;">From simple chains to complex multi-agent workflows — we'll design and build the right architecture for your use case.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="showPage('contact')">Get Started →</button>
+      <button class="btn btn-ghost" onclick="showPage('solutions')">← Back to Solutions</button>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: SOL-CLOUD ═══════ -->
+<div class="page" id="page-sol-cloud">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1537432376769-00f5c2f4c8d2?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Solutions → Cloud AI</div>
+      <div class="page-hero-title">Cloud AI Infrastructure</div>
+      <div class="page-hero-sub">Scalable, serverless cloud environments on AWS, Azure, and GCP — purpose-built to host, run, and scale agentic AI workloads reliably and cost-efficiently.</div>
+    </div>
+  </div>
+  <section class="sec white">
+    <div class="eyebrow">What We Build</div>
+    <div class="sec-h">Infrastructure that scales with your AI ambitions.</div>
+    <p class="sec-p">Running AI agents in production demands more than a standard cloud setup. We provision, configure, and manage cloud environments specifically optimized for the memory, compute, and latency requirements of agentic AI — so your agents stay fast, available, and cost-effective at any scale.</p>
+    <div class="g3">
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div class="c-title">AWS AI Stack</div><div class="c-body">Bedrock, SageMaker, Lambda, and ECS — we build fully managed AI infrastructure on AWS with auto-scaling and enterprise security baked in.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><div class="c-title">Azure OpenAI</div><div class="c-body">Azure OpenAI Service, AKS, and Cognitive Services — enterprise-grade AI deployments with Microsoft compliance and identity management.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><div class="c-title">GCP Vertex AI</div><div class="c-body">Google Cloud Vertex AI, Cloud Run, and BigQuery — ideal for data-heavy AI workloads that need tight integration with analytics and ML pipelines.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><div class="c-title">Serverless Inference</div><div class="c-body">Pay-per-call model inference with zero idle cost — we architect serverless patterns so you only pay for the AI compute you actually use.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div class="c-title">Security & Compliance</div><div class="c-body">VPC isolation, encryption at rest and in transit, IAM least-privilege, and SOC2-ready configurations for AI workloads handling sensitive data.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></span><div class="c-title">Cost Optimization</div><div class="c-body">We continuously right-size your AI infrastructure — using spot instances, reserved capacity, and intelligent scaling to minimize cloud spend.</div></div>
+    </div>
+  </section>
+  <section class="sec dark" style="text-align:center;">
+    <div class="sec-h" style="max-width:560px;margin:0 auto 16px;">Let's build your AI cloud foundation.</div>
+    <p class="sec-p" style="max-width:500px;margin:0 auto 28px;">Whether you're building from the ground up or modernizing an existing setup, we'll design the right cloud architecture for your AI workloads.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="showPage('contact')">Get Started →</button>
+      <button class="btn btn-ghost" onclick="showPage('solutions')">← Back to Solutions</button>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: SOL-ARCHITECTURE ═══════ -->
+<div class="page" id="page-sol-architecture">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Solutions → Architecture</div>
+      <div class="page-hero-title">AI-Native Architecture</div>
+      <div class="page-hero-sub">Systems designed from the ground up for LLM integration, vector search, and agent memory — architecture that grows with AI, not against it.</div>
+    </div>
+  </div>
+  <section class="sec white">
+    <div class="eyebrow">What We Build</div>
+    <div class="sec-h">Architecture that makes AI a first-class citizen.</div>
+    <p class="sec-p">Most software architectures were never designed with AI in mind. We take a different approach — designing systems where AI agents are first-class participants, with the data flows, API surfaces, and infrastructure patterns they need to operate reliably at scale.</p>
+    <div class="g2">
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><div class="c-title">Vector Database Design</div><div class="c-body">We architect and deploy vector stores — Pinecone, Weaviate, pgvector — with the right embedding models, indexing strategies, and query patterns for your use case.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div class="c-title">Context Architecture</div><div class="c-body">We design how agents store and retrieve context — balancing token efficiency with recall accuracy so your agents have the right information at the right moment.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><div class="c-title">API Layer Design</div><div class="c-body">Clean, versioned API surfaces that expose your business logic to AI agents — with the right authentication, rate limiting, and observability for autonomous callers.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><div class="c-title">Event-Driven Design</div><div class="c-body">Kafka and event-driven architectures that let agents react to real-time triggers — new data, user actions, system events — without polling or manual scheduling.</div></div>
+    </div>
+  </section>
+  <section class="sec dark" style="text-align:center;">
+    <div class="sec-h" style="max-width:560px;margin:0 auto 16px;">Let's design your AI-native system.</div>
+    <p class="sec-p" style="max-width:500px;margin:0 auto 28px;">Whether greenfield or legacy modernization, we'll architect a system that makes AI a core capability — not an afterthought.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="showPage('contact')">Get Started →</button>
+      <button class="btn btn-ghost" onclick="showPage('solutions')">← Back to Solutions</button>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: SOL-MLOPS ═══════ -->
+<div class="page" id="page-sol-mlops">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Solutions → MLOps</div>
+      <div class="page-hero-title">MLOps & DevOps</div>
+      <div class="page-hero-sub">CI/CD pipelines for AI — automated model deployment, agent versioning, and real-time monitoring so your intelligent systems stay performant and reliable.</div>
+    </div>
+  </div>
+  <section class="sec white">
+    <div class="eyebrow">What We Build</div>
+    <div class="sec-h">DevOps for the age of intelligent systems.</div>
+    <p class="sec-p">Deploying an LLM is the easy part. Keeping it reliable, up-to-date, and performant in production — while continuously improving it — requires a mature MLOps practice. We build the pipelines, dashboards, and automation that make AI operations as disciplined as software engineering.</p>
+    <div class="g3">
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><div class="c-title">CI/CD for AI</div><div class="c-body">Automated pipelines that test, evaluate, and deploy agent updates — with rollback capabilities and staged releases so you never push breaking changes to production.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></span><div class="c-title">Agent Observability</div><div class="c-body">Full tracing of every agent decision — inputs, tool calls, reasoning steps, outputs — so you can debug issues, measure quality, and prove ROI.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span><div class="c-title">Prompt Versioning</div><div class="c-body">We treat prompts as code — version-controlled, tested, and deployed through the same rigorous process as your application logic.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><div class="c-title">Evaluation Frameworks</div><div class="c-body">Automated evals that score agent output quality, factual accuracy, and task completion — catching regressions before they reach your users.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><div class="c-title">Fine-tuning Pipelines</div><div class="c-body">When base models aren't enough, we build fine-tuning data pipelines and training workflows to specialize models on your domain and terminology.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><div class="c-title">Infrastructure as Code</div><div class="c-body">All AI infrastructure defined in Terraform and CloudFormation — reproducible, auditable, and deployable across environments with a single command.</div></div>
+    </div>
+  </section>
+  <section class="sec dark" style="text-align:center;">
+    <div class="sec-h" style="max-width:560px;margin:0 auto 16px;">Let's operationalize your AI.</div>
+    <p class="sec-p" style="max-width:500px;margin:0 auto 28px;">Move from fragile one-off deployments to a robust, repeatable AI engineering practice.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="showPage('contact')">Get Started →</button>
+      <button class="btn btn-ghost" onclick="showPage('solutions')">← Back to Solutions</button>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: SOL-INTEGRATION ═══════ -->
+<div class="page" id="page-sol-integration">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Solutions → Agent Integration</div>
+      <div class="page-hero-title">Agent Integration</div>
+      <div class="page-hero-sub">We connect your AI agents to the tools your business already uses — Salesforce, SAP, HubSpot, Slack, and custom APIs — creating a unified intelligent ecosystem.</div>
+    </div>
+  </div>
+  <section class="sec white">
+    <div class="eyebrow">What We Build</div>
+    <div class="sec-h">AI agents that work inside your existing stack.</div>
+    <p class="sec-p">The most powerful AI agent is useless if it can't access your data or take action in your systems. We build the integration layer that connects your agents to the tools, databases, and workflows your business runs on — so AI becomes a real participant in your operations, not an isolated experiment.</p>
+    <div class="g3">
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><div class="c-title">CRM Integration</div><div class="c-body">Agents that read and write Salesforce, HubSpot, and Zoho — qualifying leads, updating records, drafting follow-ups, and escalating opportunities automatically.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><div class="c-title">ERP Integration</div><div class="c-body">Connect agents to SAP, Oracle, and NetSuite — automating procurement workflows, inventory decisions, and financial reporting without replacing your existing systems.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div class="c-title">Messaging Platforms</div><div class="c-body">AI agents that live in Slack, Teams, and email — answering questions, routing requests, and taking action directly inside the tools your team already uses every day.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><div class="c-title">Custom API Tooling</div><div class="c-body">We wrap your internal APIs as agent tools — giving your AI the ability to query your databases, trigger workflows, and interact with any system you own.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><div class="c-title">Data Source Access</div><div class="c-body">Agents that query your databases, data warehouses, and document stores in real time — always working from current data, never from stale snapshots.</div></div>
+      <div class="card"><span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span><div class="c-title">Security & Auth</div><div class="c-body">Every integration is secured with OAuth, API key management, and least-privilege access — so your agents only touch the data they need.</div></div>
+    </div>
+  </section>
+  <section class="sec dark" style="text-align:center;">
+    <div class="sec-h" style="max-width:560px;margin:0 auto 16px;">Let's connect your AI to your business.</div>
+    <p class="sec-p" style="max-width:500px;margin:0 auto 28px;">Tell us what systems you run and we'll show you how agents can start taking action inside them.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="showPage('contact')">Get Started →</button>
+      <button class="btn btn-ghost" onclick="showPage('solutions')">← Back to Solutions</button>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: ARTICLE-SPARK ═══════ -->
+<div class="page" id="page-article-spark">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Resources · Agentic AI + Big Data</div>
+      <div class="page-hero-title">IoT Transforms Transactions with Apache Spark</div>
+      <div class="page-hero-sub">Dec 18, 2022 · 1 min read</div>
+    </div>
+  </div>
+  <section class="sec white">
+    <div style="max-width:760px;margin:0 auto;">
+      <p class="sec-p">The Internet of Things (IoT) is fundamentally reshaping how transactional data flows through modern systems. Where traditional transaction processing relied on structured, batch-oriented pipelines — fixed schemas, predictable volumes, and periodic updates — IoT introduces a radically different paradigm: continuous, heterogeneous, high-velocity data streams that never stop.</p>
+      <p class="sec-p">This shift from rigid structure to dynamic evolution is precisely the environment that agentic AI systems are built for. An AI agent doesn't just process data — it acts on it. And to act on it in real time, it needs infrastructure capable of ingesting, transforming, and serving that data at IoT speed and scale. Apache Spark is that infrastructure.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">Why Traditional Pipelines Fall Short</div>
+      <p class="sec-p">Legacy transaction processing systems were designed for a world of periodic batch jobs and predictable data shapes. A bank processes end-of-day settlements. A retailer runs nightly inventory reconciliations. These systems work well when data arrives in scheduled, manageable chunks.</p>
+      <p class="sec-p">IoT breaks every one of those assumptions. A single connected factory floor can generate millions of sensor readings per hour. A smart city traffic system produces continuous streams of vehicle telemetry. A healthcare monitoring platform emits real-time patient vitals that demand immediate analysis. Batch processing these streams means your AI agents are always making decisions based on stale data — a critical failure mode for autonomous systems.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">Apache Spark as the Agentic AI Data Layer</div>
+      <p class="sec-p">Apache Spark's Structured Streaming engine was built precisely for this challenge. It processes data as it arrives — maintaining state across micro-batches, handling late-arriving events, and delivering low-latency results to downstream consumers. For agentic AI systems, this means agents can query a live, continuously updated view of your data rather than a snapshot that was current thirty minutes ago.</p>
+      <p class="sec-p">When combined with Kafka for message ingestion, Cassandra for distributed storage, and a vector database for semantic retrieval, Spark becomes the backbone of a complete agentic AI data architecture — one where agents always have access to the freshest, most relevant information available.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">What This Means for Your Business</div>
+      <p class="sec-p">The practical implication is significant: AI agents built on real-time IoT pipelines can make decisions that would be impossible with batch processing. A supply chain agent can reroute a shipment based on a sensor alert that fired thirty seconds ago. A financial agent can flag a suspicious transaction pattern as it emerges, not hours later. A healthcare agent can escalate a patient's care based on a vital sign trend that's developing right now.</p>
+      <p class="sec-p">At Teramint, we build the full stack — from Kafka ingestion through Spark transformation to agent-ready data APIs — so your AI operates on live reality, not historical approximations.</p>
+      <div style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(39,169,138,0.15);display:flex;gap:16px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="showPage('contact')">Talk to our team →</button>
+        <button class="btn btn-ghost" onclick="showPage('resources')">← Back to Resources</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: ARTICLE-HEALTHCARE ═══════ -->
+<div class="page" id="page-article-healthcare">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Resources · Agentic AI + Healthcare</div>
+      <div class="page-hero-title">IoT and Big Data Are Advancing Healthcare</div>
+      <div class="page-hero-sub">Dec 12, 2022 · 1 min read</div>
+    </div>
+  </div>
+  <section class="sec white">
+    <div style="max-width:760px;margin:0 auto;">
+      <p class="sec-p">Healthcare has always been a data-intensive discipline. Patient records, diagnostic imaging, lab results, medication histories — the volume of clinical information generated by a single patient over a lifetime is staggering. But for most of healthcare's history, this data sat in silos, accessible only to the clinician who happened to be in the room at the right moment.</p>
+      <p class="sec-p">The convergence of IoT and Big Data is changing that fundamentally. And as these streams of real-time patient data become available, agentic AI is emerging as the technology that can actually act on them — not just analyze them after the fact, but respond in the moment when a patient's condition demands it.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">The IoT Health Data Revolution</div>
+      <p class="sec-p">Modern healthcare IoT encompasses far more than wearable fitness trackers. Hospital rooms are instrumented with continuous vital sign monitors. Implanted cardiac devices transmit arrhythmia data in real time. Smart infusion pumps log medication delivery down to the millisecond. Remote patient monitoring platforms collect blood glucose, blood pressure, and oxygen saturation from patients at home.</p>
+      <p class="sec-p">Each of these devices generates a continuous stream of structured, timestamped data — exactly the kind of feed that Big Data infrastructure is designed to handle at scale. Apache Kafka ingests the streams. Apache Spark processes and enriches them. Cassandra and time-series databases store them efficiently. The result is a real-time health data platform that gives AI agents something they've never had before: a live, comprehensive view of patient state.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">From Insights to Autonomous Action</div>
+      <p class="sec-p">The shift from Big Data analytics to agentic AI represents the next evolution in healthcare technology. Traditional analytics tools produce dashboards and reports — valuable, but passive. A clinician still has to look at the dashboard, interpret the trend, and decide what to do.</p>
+      <p class="sec-p">Agentic AI changes that equation. An AI agent monitoring a patient's continuous vital stream doesn't just detect an early warning sign — it acts. It pages the relevant care team, pulls the patient's medication history to check for contributing factors, drafts a clinical summary, and flags the case in the care management system — all in the time it would take a human to notice the alert. This isn't science fiction; it's the logical endpoint of combining IoT data infrastructure with modern LLM-based agent frameworks.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">What Teramint Builds in Healthcare</div>
+      <p class="sec-p">We work with healthcare organizations to build the full agentic AI stack for clinical and operational use cases. From real-time patient monitoring agents to intelligent prior authorization workflows to autonomous claims processing — we design systems that meet HIPAA requirements while delivering the speed and intelligence that modern healthcare demands.</p>
+      <p class="sec-p">The combination of IoT data infrastructure and agentic AI isn't just advancing healthcare — it's redefining what's possible when technology is built to act, not just inform.</p>
+      <div style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(39,169,138,0.15);display:flex;gap:16px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="showPage('contact')">Talk to our team →</button>
+        <button class="btn btn-ghost" onclick="showPage('resources')">← Back to Resources</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: ARTICLE-AGENTIC ═══════ -->
+<div class="page" id="page-article-agentic">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Resources · Agentic AI</div>
+      <div class="page-hero-title">What Makes an AI Agent Truly Autonomous?</div>
+      <div class="page-hero-sub">4 min read</div>
+    </div>
+  </div>
+  <section class="sec white">
+    <div style="max-width:760px;margin:0 auto;">
+      <p class="sec-p">There's a lot of noise around "AI agents" right now. Every chatbot is being rebranded as an agent. Every workflow automation tool is claiming agentic capabilities. But there's a meaningful technical distinction between an AI that answers questions and one that truly acts autonomously — and understanding that distinction matters if you're serious about deploying AI that delivers real business value.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">The Four Pillars of Autonomy</div>
+      <p class="sec-p">A truly autonomous AI agent needs four core capabilities working together: reasoning, tool use, memory, and planning. Remove any one of them and you don't have an agent — you have a smart autocomplete.</p>
+      <p class="sec-p"><strong style="color:#edf2f0;">Reasoning</strong> is the ability to think through a problem rather than pattern-match to a memorized answer. Modern LLMs can reason using techniques like chain-of-thought prompting and ReAct (Reasoning + Acting), where the model explicitly thinks through each step before deciding what to do. Without reasoning, an agent can only handle the exact situations it was trained on. With it, it can navigate novel scenarios it has never seen before.</p>
+      <p class="sec-p"><strong style="color:#edf2f0;">Tool use</strong> is what turns reasoning into action. A reasoning engine trapped in a text box is still just a chatbot. An agent with access to tools — web search, code execution, database queries, API calls, file management — can actually do things in the world. The quality of an agent's tool library is often the primary determinant of how useful it is in practice.</p>
+      <p class="sec-p"><strong style="color:#edf2f0;">Memory</strong> is what separates a one-shot response from a sustained working relationship. Short-term memory keeps context within a session. Long-term memory — typically stored in a vector database — lets agents remember facts, preferences, and past decisions across sessions. Without memory, every interaction starts from zero. With it, agents compound their effectiveness over time.</p>
+      <p class="sec-p"><strong style="color:#edf2f0;">Planning</strong> is the ability to break a complex goal into a sequence of steps and execute them in the right order, adapting when things don't go as expected. Planning is what separates an agent that can complete a single task from one that can manage a multi-step workflow with branching logic and error recovery.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">Why Most "Agents" Aren't Actually Agents</div>
+      <p class="sec-p">Most tools marketed as AI agents today are really just LLMs with a fixed prompt and maybe one or two API integrations. They can answer questions about your data. They can fill out a form. But ask them to handle an unexpected edge case, recover from a tool failure, or manage a task that requires ten steps and conditional logic — and they fall apart immediately.</p>
+      <p class="sec-p">True autonomy requires that the agent itself decides what steps to take, in what order, using which tools, and how to handle failures — not a hard-coded flowchart that someone built in advance. The difference is subtle in a demo and enormous in production.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">What We Build at Teramint</div>
+      <p class="sec-p">At Teramint, every agent we build is architected around all four pillars. We choose reasoning frameworks (ReAct, chain-of-thought, or tree-of-thought depending on the task), equip agents with the right tool suite for their domain, design memory architectures that scale, and implement planning layers that handle real-world complexity. The result is AI that doesn't just look autonomous in a demo — it performs autonomously in production, on your data, in your systems, handling the edge cases your users will actually throw at it.</p>
+      <div style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(39,169,138,0.15);display:flex;gap:16px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="showPage('contact')">Build your agent →</button>
+        <button class="btn btn-ghost" onclick="showPage('resources')">← Back to Resources</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: ARTICLE-LLM ═══════ -->
+<div class="page" id="page-article-llm">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Resources · LLM Engineering</div>
+      <div class="page-hero-title">LangChain vs LlamaIndex: Choosing the Right Orchestration Framework</div>
+      <div class="page-hero-sub">5 min read</div>
+    </div>
+  </div>
+  <section class="sec white">
+    <div style="max-width:760px;margin:0 auto;">
+      <p class="sec-p">If you're building an agentic AI system today, you'll almost certainly encounter both LangChain and LlamaIndex. Both are open-source Python frameworks. Both help you connect LLMs to data and tools. And both are capable of building impressive demos. The question is which one to use in production — and the answer depends heavily on what you're building.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">LangChain: The Agent Orchestration Layer</div>
+      <p class="sec-p">LangChain's primary strength is agent orchestration. It provides abstractions for chains (sequences of LLM calls), agents (LLMs that decide which tools to use), and multi-agent systems (networks of cooperating agents). If your core challenge is getting an LLM to reason through a workflow, call the right tools in the right order, and handle the results intelligently, LangChain is purpose-built for that job.</p>
+      <p class="sec-p">LangChain also has an enormous ecosystem. LangSmith provides tracing and evaluation. LangGraph enables stateful multi-agent workflows with explicit graph-based control flow. The community has built integrations for virtually every LLM provider, vector store, and external API you'd want to connect to. For teams building general-purpose agent systems, this breadth is a significant advantage.</p>
+      <p class="sec-p">The tradeoff is complexity. LangChain's abstraction layers can feel heavy for simple use cases, and debugging a deeply nested chain in production requires tooling (LangSmith helps here) and patience. The framework also moves fast — breaking changes between versions have been a recurring pain point for teams trying to maintain stable production deployments.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">LlamaIndex: The Data Connection Layer</div>
+      <p class="sec-p">LlamaIndex's primary strength is connecting LLMs to your data. It excels at document ingestion, chunking, embedding, indexing, and retrieval — the full RAG pipeline. If your core challenge is making your AI work with large volumes of unstructured data (PDFs, contracts, knowledge bases, codebases), LlamaIndex provides richer, more configurable primitives for that specific problem than LangChain does.</p>
+      <p class="sec-p">LlamaIndex has also expanded its agent capabilities significantly, with LlamaAgents providing a multi-agent framework. But its roots — and its greatest strength — remain in the data layer. The query engines, node parsers, and retrieval strategies it provides are more granular and production-tested than equivalent LangChain components for document-heavy workloads.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">How We Choose at Teramint</div>
+      <p class="sec-p">In practice, we often use both in the same system. LlamaIndex handles data ingestion, indexing, and retrieval. LangChain handles agent orchestration, tool routing, and workflow execution. The two frameworks compose well together — LlamaIndex query engines can be exposed as LangChain tools, giving agents access to a sophisticated retrieval layer without rebuilding it from scratch.</p>
+      <p class="sec-p">When we build our own: for high-performance production systems where latency and reliability are critical, we sometimes bypass both frameworks entirely and build directly on the LLM provider SDKs. Frameworks add convenience but also overhead. For a system processing thousands of agent calls per hour, the ability to control every layer of the stack is worth the additional engineering investment.</p>
+      <div style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(39,169,138,0.15);display:flex;gap:16px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="showPage('contact')">Talk to our team →</button>
+        <button class="btn btn-ghost" onclick="showPage('resources')">← Back to Resources</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: ARTICLE-RAG ═══════ -->
+<div class="page" id="page-article-rag">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1551434678-e076c223a692?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Resources · AI Architecture</div>
+      <div class="page-hero-title">Building Production RAG Pipelines That Actually Work</div>
+      <div class="page-hero-sub">6 min read</div>
+    </div>
+  </div>
+  <section class="sec white">
+    <div style="max-width:760px;margin:0 auto;">
+      <p class="sec-p">Retrieval-Augmented Generation (RAG) is the dominant architecture for grounding LLMs in real data. The core idea is simple: instead of asking a model to answer from memory, you retrieve relevant documents from your knowledge base and include them in the prompt as context. The model then generates an answer grounded in that retrieved information rather than in its potentially stale or hallucinated training data.</p>
+      <p class="sec-p">In a demo, RAG looks effortless. In production, it is one of the most demanding engineering challenges in applied AI. Here's what actually makes the difference.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">Chunking: The Foundation Everything Else Depends On</div>
+      <p class="sec-p">The quality of your RAG system is largely determined before you ever make a retrieval call — it's determined by how you chunk your documents. Chunk too large, and your retrieved context is diluted with irrelevant content that confuses the model. Chunk too small, and you lose the surrounding context that gives each fact meaning. Fixed-size character splitting, the default in most tutorials, is almost always the wrong choice for production data.</p>
+      <p class="sec-p">For most enterprise documents, we use a combination of semantic chunking (splitting at natural topic boundaries rather than arbitrary character counts) and hierarchical chunking (maintaining parent-child relationships between sections and subsections). This lets retrieval systems fetch both the specific relevant passage and the broader document context it lives in.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">Embedding Models: Don't Default to OpenAI</div>
+      <p class="sec-p">OpenAI's text-embedding-ada-002 is the default embedding model in most RAG tutorials, and it's a reasonable starting point. But for domain-specific applications — legal documents, medical records, technical specifications, financial filings — a domain-adapted embedding model will significantly outperform a general-purpose one. We regularly benchmark multiple embedding models on samples of client data before committing to a production choice.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">Retrieval: Hybrid Search Over Pure Vector Search</div>
+      <p class="sec-p">Pure vector similarity search works well for semantic queries ("what is our refund policy?") but struggles with keyword-heavy queries ("show me all invoices from March with value over $10,000"). Hybrid search — combining dense vector retrieval with sparse BM25 keyword search and using a reranker to merge the results — consistently outperforms either approach alone on production datasets. We build hybrid retrieval as the default, not as an advanced option.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">Reranking: The Most Underused Performance Lever</div>
+      <p class="sec-p">After retrieval, a cross-encoder reranker re-scores the top-k results by reading the query and each candidate document together — catching relevance signals that embedding similarity misses. Adding a reranker (Cohere Rerank or a fine-tuned cross-encoder) typically improves answer quality by 15-30% on complex queries with no changes to the underlying retrieval system. It's the single highest-ROI improvement available to most RAG pipelines.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">Evaluation: You Can't Improve What You Don't Measure</div>
+      <p class="sec-p">The final piece most teams skip is systematic evaluation. Without an eval framework that scores retrieval recall, answer faithfulness, and answer relevance on a held-out test set, you have no way to know whether a change to your pipeline actually improved things or just changed them. We build evaluation pipelines — using tools like RAGAS or custom eval harnesses — as a core part of every RAG system we deploy.</p>
+      <div style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(39,169,138,0.15);display:flex;gap:16px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="showPage('contact')">Build your RAG pipeline →</button>
+        <button class="btn btn-ghost" onclick="showPage('resources')">← Back to Resources</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: ARTICLE-MLOPS ═══════ -->
+<div class="page" id="page-article-mlops">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.18);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Resources · MLOps</div>
+      <div class="page-hero-title">MLOps for Agentic Systems: Beyond Model Deployment</div>
+      <div class="page-hero-sub">4 min read</div>
+    </div>
+  </div>
+  <section class="sec white">
+    <div style="max-width:760px;margin:0 auto;">
+      <p class="sec-p">The traditional MLOps playbook — train a model, evaluate it on a held-out test set, deploy it, monitor its prediction distribution — was designed for a world of static ML models with well-defined inputs and outputs. Agentic AI systems break nearly every assumption that playbook was built on, and teams that try to apply it directly to agents end up with blind spots that cause real production failures.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">Why Traditional MLOps Falls Short for Agents</div>
+      <p class="sec-p">A classification model produces a probability score. You can monitor its distribution, detect drift, and know immediately when something is wrong. An AI agent produces a sequence of decisions — which tool to call, with what parameters, based on what reasoning — followed by a final output. None of the intermediate decisions are directly observable with traditional monitoring. And the final output is often natural language, which doesn't lend itself to the simple numerical drift detection that works for model scores.</p>
+      <p class="sec-p">Agents also have prompts, which are effectively part of the model but aren't managed as code by most teams. A prompt change can break an agent as completely as a model update — but most organizations have no versioning, testing, or deployment controls around prompts at all.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">Tracing: The Foundation of Agent Observability</div>
+      <p class="sec-p">The most important operational capability for agentic systems is full trace logging — capturing every step of every agent run: the initial prompt, each reasoning step, every tool call with its inputs and outputs, any errors or retries, and the final response. Without this trace data, debugging a production failure is nearly impossible. With it, you can reconstruct exactly what the agent did and why, identify the specific step that failed, and make targeted fixes.</p>
+      <p class="sec-p">We implement tracing using OpenTelemetry-compatible instrumentation, feeding agent traces into Langfuse, Arize, or custom observability stacks depending on the client's infrastructure. Every production agent we deploy is fully traced from day one — it's not optional.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">Prompt Versioning and CI/CD for AI</div>
+      <p class="sec-p">We treat prompts as code. Every prompt lives in version control, goes through code review, and is deployed through the same CI/CD pipeline as application code. Before any prompt change reaches production, it runs through an automated evaluation suite that scores it against a test set of representative inputs — catching regressions before they affect users.</p>
+      <p class="sec-p">For agent system updates more broadly, we use staged rollouts: new versions are deployed to a shadow environment first, running in parallel with the production system without serving real users. We compare the outputs of both versions on live traffic before promoting the new version to production. This catches the class of failures — subtle behavioral changes that pass eval but fail on real distribution — that purely offline testing misses.</p>
+      <div class="sec-h" style="font-size:22px;margin-top:48px;margin-bottom:16px;">Evaluation as a Continuous Process</div>
+      <p class="sec-p">For agentic systems, evaluation never stops. We build ongoing eval pipelines that continuously score a sample of live agent outputs on key quality dimensions — task completion, factual accuracy, instruction following, and safety. When scores drop below threshold, alerts fire and the team investigates. This turns evaluation from a one-time pre-deployment gate into a continuous quality assurance practice — the right model for systems that are never truly "done."</p>
+      <div style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(39,169,138,0.15);display:flex;gap:16px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="showPage('contact')">Operationalize your AI →</button>
+        <button class="btn btn-ghost" onclick="showPage('resources')">← Back to Resources</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PAGE: CONTACT ═══════ -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="page-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1600&q=90'); background-size:cover; background-position:center; filter:brightness(0.15);"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Contact</div>
+      <div class="page-hero-title">Ready To Take The Next Step?</div>
+      <div class="page-hero-sub">Build your agentic AI system with us. Let's bring your intelligent automation vision to life.</div>
+    </div>
+  </div>
+  <section class="sec dark">
+    <div class="g2" style="gap:56px;align-items:start;">
+      <div class="cinfo">
+        <strong>📍 Location</strong><br>Chicago, USA<br><br>
+        <strong>📧 Email</strong><br>info@teramint.com<br><br>
+        <strong>📞 Phone</strong><br>(732) 860-8885<br><br>
+        <strong>🔗 Follow Us</strong><br>Facebook · LinkedIn · Twitter
+      </div>
+      <div>
+        <div class="field"><label>Name</label><input type="text" placeholder="Your name"></div>
+        <div class="field"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        <div class="field"><label>Message</label><textarea placeholder="Tell us about your project..."></textarea></div>
+        <button class="btn-send">Send Us A Message →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER (shown on all pages) -->
+<footer>
+  <div class="ft">
+    <div>
+      <div style="margin-bottom:14px;"><img src="https://static.wixstatic.com/media/0267ac_f79030ad418a4410b6e8948b25d58c2d~mv2.png/v1/crop/x_0,y_352,w_1500,h_502/fill/w_230,h_77,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/FullLogo_Transparent_edited.png" alt="Teramint" style="height:36px;width:auto;filter:brightness(0) invert(1);"></div>
+      <p class="fdesc">TeraMint Technologies LLC — agentic AI systems, intelligent automation, and cloud engineering.</p>
+      <div class="fcontact">📍 Chicago, USA<br>📧 info@teramint.com<br>📞 (732) 860-8885</div>
+    </div>
+    <div>
+      <div class="fct">Menu</div>
+      <ul class="fl">
+        <li><button onclick="showPage('home')">Home</button></li>
+        <li><button onclick="showPage('expertise')">Expertise</button></li>
+        <li><button onclick="showPage('solutions')">Solutions</button></li>
+        <li><button onclick="showPage('cybersecurity')">Cybersecurity</button></li>
+        <li><button onclick="showPage('resources')">Resources</button></li>
+        <li><button onclick="showPage('about')">About</button></li>
+        <li><button onclick="showPage('contact')">Contact</button></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fct">Services</div>
+      <ul class="fl">
+        <li><button onclick="showPage('solutions')">Big Data</button></li>
+        <li><button onclick="showPage('solutions')">Cloud</button></li>
+        <li><button onclick="showPage('solutions')">Architecture</button></li>
+        <li><button onclick="showPage('solutions')">DevOps</button></li>
+        <li><button onclick="showPage('solutions')">System Integration</button></li>
+        <li><button onclick="showPage('cybersecurity')">Cybersecurity</button></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fct">Follow Us On</div>
+      <ul class="fl">
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Twitter</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb">
+    <div class="fcopy">Copyright © 2026 Teramint. All Rights Reserved.</div>
+    <div class="fsoc"><a href="#">Facebook</a><a href="#">LinkedIn</a><a href="#">Twitter</a></div>
+  </div>
+</footer>
+
+<script>
+  // ── PAGE SWITCHING ──
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    btn.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+
+  function closeMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburger');
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-links button').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('onclick').includes("'" + id + "'"));
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {  }, 80);
+  }
+
+  // ── REVEAL ANIMATIONS ──
+  function initReveal(pageId) {
+    const page = document.getElementById('page-' + pageId);
+    if (!page) return;
+    page.querySelectorAll('.card, .pcard, .tcard, .bcard, .titem').forEach((el, i) => {
+      el.classList.add('reveal', 'scale');
+      el.style.transitionDelay = ((i % 4) * 0.08) + 's';
+    });
+    page.querySelectorAll('.sec-h, .eyebrow, .img-divider, .page-hero-title, .page-hero-sub, .split-l, .split-r').forEach(el => {
+      if (!el.classList.contains('reveal')) el.classList.add('reveal');
+    });
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+    page.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  }
+
+  // ── INIT ON LOAD ──
+  // Floating nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 40) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  }, { passive: true });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    
+  });
+</script>
+</body>
+</html>
